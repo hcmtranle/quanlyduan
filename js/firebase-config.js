@@ -26,7 +26,7 @@ const firebaseConfig = {
  */
 const ADMIN_EMAILS = [
   "hcmtranle@gmail.com",
-  // "email-cua-co-huong@gmail.com",
+  "huongtranq12@gmail.com",
 ];
 
 /**
