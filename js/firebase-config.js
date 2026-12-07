@@ -11,12 +11,12 @@
  * Việc kiểm soát truy cập thật sự nằm ở Firestore Security Rules (xem file firestore.rules).
  */
 const firebaseConfig = {
-  apiKey: "DIEN_API_KEY_VAO_DAY",
-  authDomain: "DIEN_AUTH_DOMAIN_VAO_DAY",
-  projectId: "DIEN_PROJECT_ID_VAO_DAY",
-  storageBucket: "DIEN_STORAGE_BUCKET_VAO_DAY",
-  messagingSenderId: "DIEN_SENDER_ID_VAO_DAY",
-  appId: "DIEN_APP_ID_VAO_DAY",
+  apiKey: "AIzaSyCkB_-ArY9fDZESQZJtiqmTimmhnJ6tDjo",
+  authDomain: "tri-thuc-lab-de-kiem-tra.firebaseapp.com",
+  projectId: "tri-thuc-lab-de-kiem-tra",
+  storageBucket: "tri-thuc-lab-de-kiem-tra.firebasestorage.app",
+  messagingSenderId: "207097094473",
+  appId: "1:207097094473:web:3f3308bfd3f1414df3ba98",
 };
 
 /**
