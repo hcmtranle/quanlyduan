@@ -25,17 +25,22 @@ Vì tài khoản Google của Thầy đã đạt giới hạn số project Fireb
 
 ---
 
-## 2. Triển khai lên Vercel
+## 2. Triển khai lên Vercel — ĐÃ HOÀN TẤT
 
-1. Đăng nhập [vercel.com](https://vercel.com) bằng tài khoản GitHub của Thầy.
-2. **Add New → Project** → chọn repo `hcmtranle/quanlyduan` → **Import**.
-3. Đây là trang tĩnh nên không cần cấu hình Build Command/Output Directory gì thêm — bấm **Deploy**.
-4. Sau khi deploy xong, vào **Project → Settings → Domains**, thêm domain `quanly.trithuclab.net`.
-5. Vercel sẽ cho một bản ghi CNAME (thường là `cname.vercel-dns.com`). Qua **Mắt Bão** (quản lý DNS của `trithuclab.net`), vào mục quản lý DNS, thêm bản ghi:
-   - Loại: `CNAME`
-   - Tên/Host: `quanly`
-   - Giá trị: giá trị Vercel vừa cho (ví dụ `cname.vercel-dns.com`)
-6. Chờ DNS cập nhật (thường vài phút đến vài giờ), Vercel sẽ tự xác nhận domain và cấp SSL.
+Dashboard đã được triển khai lên Vercel (project `quanlyduan`, tài khoản `hcmtranle`), kết nối trực tiếp với repo GitHub `hcmtranle/quanlyduan` — mỗi lần push lên nhánh `main`, Vercel tự động deploy lại.
+
+- Link tạm thời (luôn hoạt động): https://quanlyduan-ashen.vercel.app
+- Domain chính thức đang chờ DNS: `quanly.trithuclab.net`
+
+Domain `quanly.trithuclab.net` đã được gắn vào project trên Vercel. Việc còn lại: thêm **một bản ghi DNS** trên **Mắt Bão** (nơi quản lý DNS của `trithuclab.net`):
+
+- Loại: `CNAME`
+- Tên/Host: `quanly`
+- Giá trị (TTL mặc định): `843816ff46b2de11.vercel-dns-017.com.`
+
+Sau khi thêm, chờ DNS cập nhật (thường vài phút đến vài giờ) — Vercel sẽ tự nhận diện và cấp SSL (HTTPS) cho domain, không cần làm gì thêm. Có thể kiểm tra bằng lệnh `npx vercel domains inspect quanly.trithuclab.net` trong thư mục dự án.
+
+> Nếu sau này cần tạo lại từ đầu trên một tài khoản Vercel khác: **Add New → Project** → chọn repo `hcmtranle/quanlyduan` → **Import** → đây là trang tĩnh nên không cần cấu hình Build Command/Output Directory — bấm **Deploy**, rồi lặp lại bước thêm domain như trên.
 
 ---
 
