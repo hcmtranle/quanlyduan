@@ -68,17 +68,34 @@ function handleLogout() {
   auth.signOut();
 }
 
+async function handleForgotPassword() {
+  const email = document.getElementById('login-email').value.trim();
+  if (!email) {
+    setAuthMsg('login-msg', 'Nhập email ở ô bên trên trước, rồi bấm "Quên mật khẩu?" để nhận link đặt lại.');
+    return;
+  }
+  try {
+    await auth.sendPasswordResetEmail(email);
+    setAuthMsg('login-msg', `Đã gửi email đặt lại mật khẩu tới ${email}. Vui lòng kiểm tra hộp thư (kể cả mục Spam).`, true);
+  } catch (e) {
+    setAuthMsg('login-msg', translateAuthError(e));
+  }
+}
+
 function translateAuthError(e) {
   const map = {
     'auth/email-already-in-use': 'Email này đã được đăng ký.',
     'auth/invalid-email': 'Email không hợp lệ.',
     'auth/weak-password': 'Mật khẩu quá yếu (tối thiểu 6 ký tự).',
+    'auth/password-does-not-meet-requirements': 'Mật khẩu chưa đủ mạnh theo yêu cầu của hệ thống — hãy dùng ít nhất 8 ký tự, có chữ hoa, chữ thường và số.',
     'auth/user-not-found': 'Không tìm thấy tài khoản với email này.',
     'auth/wrong-password': 'Sai mật khẩu.',
     'auth/invalid-credential': 'Email hoặc mật khẩu không đúng.',
     'auth/too-many-requests': 'Thử sai quá nhiều lần, vui lòng thử lại sau.',
+    'auth/operation-not-allowed': 'Hình thức đăng nhập này hiện chưa được bật trong hệ thống.',
+    'auth/network-request-failed': 'Lỗi kết nối mạng — vui lòng kiểm tra Internet rồi thử lại.',
   };
-  return (e && map[e.code]) || 'Có lỗi xảy ra. Vui lòng thử lại.';
+  return (e && map[e.code]) || `Có lỗi xảy ra. Vui lòng thử lại.${e && e.code ? ` (mã lỗi: ${e.code})` : ''}`;
 }
 
 function showScreen(name) {
