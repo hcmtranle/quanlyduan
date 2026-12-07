@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quản Lý Dự Án — Tri Thức Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6354'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Georgia,serif' font-weight='700' fill='white' text-anchor='middle'%3ETL%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ========== MÀN ĐĂNG NHẬP / ĐĂNG KÝ ========== -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <div class="auth-logo">TL</div>
+      <h1>Quản Lý Dự Án</h1>
+      <p>Không gian quản lý tập trung các dự án của Thầy Lê Thành Tạo &amp; Cô Trần Thị Thu Hương — Tri Thức Lab</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Đăng nhập</button>
+      <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Đăng ký tài khoản</button>
+    </div>
+
+    <form id="form-login" class="auth-form" onsubmit="return false;">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" required autocomplete="username" placeholder="ten@email.com">
+      </div>
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit" onclick="handleLogin()">Đăng nhập</button>
+      <p class="auth-msg" id="login-msg"></p>
+    </form>
+
+    <form id="form-register" class="auth-form hidden" onsubmit="return false;">
+      <div class="form-group">
+        <label>Họ và tên</label>
+        <input type="text" id="reg-name" required placeholder="Nguyễn Văn A">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" required autocomplete="username" placeholder="ten@email.com">
+      </div>
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <input type="password" id="reg-password" required autocomplete="new-password" placeholder="Tối thiểu 6 ký tự">
+      </div>
+      <div class="form-group">
+        <label>Vai trò / Đơn vị <span class="opt">(tuỳ chọn)</span></label>
+        <input type="text" id="reg-role" placeholder="VD: Giáo viên, Cộng tác viên, Gia đình...">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="register-submit" onclick="handleRegister()">Gửi đăng ký</button>
+      <p class="auth-note">Tài khoản mới cần được quản trị viên (Thầy Tạo / Cô Hương) phê duyệt trước khi sử dụng.</p>
+      <p class="auth-msg" id="register-msg"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ========== MÀN CHỜ DUYỆT ========== -->
+<div id="pending-screen" class="pending-screen hidden">
+  <div class="pending-box">
+    <div class="pending-icon">⏳</div>
+    <h2>Tài khoản đang chờ phê duyệt</h2>
+    <p>Yêu cầu đăng ký của Thầy/Cô đã được ghi nhận. Quản trị viên (Thầy Tạo / Cô Hương) sẽ xem xét và cấp quyền truy cập trong thời gian sớm nhất.</p>
+    <button class="btn" onclick="handleLogout()">Đăng xuất</button>
+  </div>
+</div>
+
+<!-- ========== DASHBOARD CHÍNH ========== -->
+<div id="app" class="app hidden">
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo">TL</div>
+      <div class="header-title">
+        <h1>Quản Lý Dự Án</h1>
+        <p>Tri Thức Lab — Thầy Lê Thành Tạo &amp; Cô Trần Thị Thu Hương</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <input type="search" id="search-box" class="search-box" placeholder="Tìm dự án theo tên…" oninput="onSearch(this.value)">
+      <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Đổi giao diện sáng/tối">🌙</button>
+      <div class="profile-menu-wrap">
+        <button class="avatar-btn" id="profile-avatar-btn" onclick="toggleProfileMenu()"></button>
+        <div class="profile-menu hidden" id="profile-menu">
+          <div class="profile-menu-head">
+            <div id="profile-menu-avatar"></div>
+            <div>
+              <div class="profile-menu-name" id="profile-menu-name"></div>
+              <div class="profile-menu-email" id="profile-menu-email"></div>
+            </div>
+          </div>
+          <label class="profile-menu-item" for="avatar-upload-input">🖼️ Đổi ảnh đại diện</label>
+          <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+          <button class="profile-menu-item" id="admin-panel-link" onclick="openAdminPanel()">🛡️ Quản trị tài khoản</button>
+          <button class="profile-menu-item" onclick="handleLogout()">🚪 Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar" id="sidebar"></div>
+
+  <main class="main" id="main"></main>
+</div>
+
+<!-- ========== MODAL: NGỮ CẢNH DÙNG CHO CLAUDE ========== -->
+<div class="modal-overlay hidden" id="claude-modal-overlay">
+  <div class="modal-box modal-wide">
+    <h3>🤝 Nhờ Claude hỗ trợ dự án</h3>
+    <p class="modal-sub">Dán đoạn dưới đây vào khung chat của một phiên Claude Code mới — Claude sẽ nhận diện đúng dự án và bắt tay xử lý ngay, không cần giải thích lại.</p>
+    <textarea id="claude-context-text" class="context-box" readonly></textarea>
+    <div class="form-group">
+      <label>Yêu cầu cụ thể của Thầy/Cô <span class="opt">(sẽ được chèn vào đoạn trên)</span></label>
+      <textarea id="claude-request-input" class="request-box" placeholder="VD: Sửa lỗi đăng nhập bị văng ra khi quên mật khẩu..." oninput="updateClaudeContext()"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeClaudeModal()">Đóng</button>
+      <a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">Mở Claude Code ↗</a>
+      <button class="btn btn-primary" onclick="copyClaudeContext()">📋 Sao chép ngữ cảnh</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: QUẢN TRỊ TÀI KHOẢN (chỉ admin) ========== -->
+<div class="modal-overlay hidden" id="admin-modal-overlay">
+  <div class="modal-box modal-wide">
+    <h3>🛡️ Quản trị tài khoản</h3>
+    <div class="admin-section">
+      <h4>Đang chờ phê duyệt</h4>
+      <div id="admin-pending-list" class="admin-list"><p class="muted">Đang tải…</p></div>
+    </div>
+    <div class="admin-section">
+      <h4>Tài khoản đã kích hoạt</h4>
+      <div id="admin-approved-list" class="admin-list"><p class="muted">Đang tải…</p></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeAdminPanel()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- Firebase (compat SDK) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/projects-data.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

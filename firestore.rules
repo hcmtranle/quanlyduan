@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved';
+    }
+
+    // Hồ sơ người dùng: tên, email, vai trò/đơn vị, ảnh đại diện, quyền (admin/member), trạng thái (pending/approved).
+    match /users/{userId} {
+      // Đọc: chính mình, hoặc admin đọc được tất cả (để duyệt tài khoản).
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+
+      // Tạo hồ sơ: chỉ khi vừa đăng ký, tự tạo hồ sơ của chính mình.
+      allow create: if isSignedIn() && request.auth.uid == userId;
+
+      // Sửa: admin sửa được mọi trường (phê duyệt, cấp/bỏ quyền);
+      // người dùng thường chỉ sửa hồ sơ của mình và KHÔNG được tự đổi role/status.
+      allow update: if isSignedIn() && (
+        isAdmin() ||
+        (
+          request.auth.uid == userId &&
+          request.resource.data.role == resource.data.role &&
+          request.resource.data.status == resource.data.status
+        )
+      );
+
+      allow delete: if false;
+    }
+  }
+}
