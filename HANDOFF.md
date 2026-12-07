@@ -4,13 +4,11 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 
 ## Trạng thái hiện tại (cập nhật 2026-12-07)
 
-- **Đã triển khai thật, đang chạy**, không còn là bản nháp.
+- **Đã triển khai thật, đang chạy, hoạt động đầy đủ qua domain chính thức.** Không còn là bản nháp.
 - Repo GitHub: `hcmtranle/quanlyduan` (nhánh `main`).
 - Vercel: project `quanlyduan` dưới tài khoản Vercel `hcmtranle` (scope `hcmtranle1`), kết nối trực tiếp với repo GitHub — push lên `main` là tự động deploy lại, không cần làm gì thêm.
 - Link tạm (luôn hoạt động): https://quanlyduan-ashen.vercel.app
-- Domain chính thức: `quanly.trithuclab.net` — đã gắn vào project trên Vercel, **đang chờ Thầy thêm 1 bản ghi CNAME trên Mắt Bão**:
-  - Tên/Host: `quanly`
-  - Giá trị: `843816ff46b2de11.vercel-dns-017.com.`
+- **Domain chính thức: https://quanly.trithuclab.net — ĐÃ HOẠT ĐỘNG (HTTPS, SSL đã cấp, hết hạn 07/03/2027).** Thầy đã thêm bản ghi CNAME trên Mắt Bão (`quanly` → `843816ff46b2de11.vercel-dns-017.com.`), Vercel đã xác minh `configured_correctly` và đã kiểm tra thực tế trả về HTTP 200.
 - Backend: Firebase (Authentication Email/Password + Firestore), dùng **chung** project Firebase `tri-thuc-lab-de-kiem-tra` với app "Đề kiểm tra" đã có từ trước — KHÔNG phải project riêng (vì tài khoản Google của Thầy đã hết quota tạo project Firebase mới).
 - Để tách dữ liệu an toàn với app Đề kiểm tra: dashboard này dùng collection Firestore riêng tên `quanly_users` (app kia dùng `/users/{uid}`). Hai collection độc lập, không đụng nhau.
 - `firestore.rules` trong repo là **bản đã ghép**: giữ nguyên rules của app Đề kiểm tra + thêm rules riêng cho `quanly_users`. Đã deploy thật lên Firebase bằng `firebase deploy --only firestore:rules --project tri-thuc-lab-de-kiem-tra` (chạy trên máy Mac của Thầy qua Remote Control).
@@ -19,10 +17,9 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 
 ## Việc còn lại (pending)
 
-1. Thầy thêm bản ghi CNAME ở Mắt Bão như trên để domain `quanly.trithuclab.net` hoạt động (chưa làm tại thời điểm ghi file này).
-2. Thêm email Cô Hương vào `ADMIN_EMAILS`.
-3. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
-4. Nhiệm vụ duy trì lâu dài: khi có dự án mới, hoặc một mục trong "Chưa rà soát" (`UNREVIEWED_REPOS` trong `js/projects-data.js`) được xác nhận là dự án chính thức — chuyển/thêm vào `PROJECTS`, commit, push.
+1. Thêm email Cô Hương vào `ADMIN_EMAILS`.
+2. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
+3. Nhiệm vụ duy trì lâu dài: khi có dự án mới, hoặc một mục trong "Chưa rà soát" (`UNREVIEWED_REPOS` trong `js/projects-data.js`) được xác nhận là dự án chính thức — chuyển/thêm vào `PROJECTS`, commit, push.
 
 ## Các quyết định kiến trúc quan trọng (để không lặp lại sai lầm)
 
