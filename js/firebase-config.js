@@ -1,6 +1,12 @@
 /**
  * CẤU HÌNH FIREBASE — Thầy cần điền đủ 6 dòng dưới đây.
- * Lấy từ: Firebase Console → ⚙️ Project settings → mục "Your apps" → Web app → SDK setup and configuration.
+ *
+ * Dùng chung một Firebase project đã có sẵn (ví dụ project đang chạy cho trang
+ * Đề kiểm tra — trithuclab-dekiemtra): vào Firebase Console → chọn đúng project đó
+ * → ⚙️ Project settings → mục "Your apps" → bấm "Add app" → chọn Web (</>) → đặt tên
+ * riêng (ví dụ "quanly-du-an") → Register app → Firebase sẽ hiện đoạn cấu hình, điền vào đây.
+ * Không cần tạo project Firebase mới.
+ *
  * Đây KHÔNG phải khoá bí mật — đây là cấu hình công khai của ứng dụng web, an toàn khi đưa lên GitHub.
  * Việc kiểm soát truy cập thật sự nằm ở Firestore Security Rules (xem file firestore.rules).
  */
@@ -22,6 +28,13 @@ const ADMIN_EMAILS = [
   "hcmtranle@gmail.com",
   // "email-cua-co-huong@gmail.com",
 ];
+
+/**
+ * Tên collection Firestore dùng riêng cho dashboard này.
+ * Đặt tên có tiền tố "quanly_" để không trùng/đụng dữ liệu của các dự án khác
+ * nếu Thầy dùng CHUNG một Firebase project cho nhiều ứng dụng.
+ */
+const USERS_COLLECTION = 'quanly_users';
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();

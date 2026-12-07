@@ -8,16 +8,20 @@ Dashboard tổng quản lý tập trung toàn bộ dự án của Thầy Lê Th�
 
 ## 1. Thiết lập Firebase (một lần)
 
-1. Vào [Firebase Console](https://console.firebase.google.com) → **Add project** → đặt tên (ví dụ `trithuclab-quanly`) → bỏ Google Analytics nếu không cần.
-2. Vào **Build → Authentication → Get started** → tab **Sign-in method** → bật **Email/Password**.
-3. Vào **Build → Firestore Database → Create database** → chọn **Production mode** → chọn vùng gần Việt Nam (ví dụ `asia-southeast1`).
-4. Vào **Project settings** (⚙️ ở góc trên trái) → mục **Your apps** → bấm biểu tượng **Web (`</>`)** → đặt tên app → **Register app**. Firebase sẽ hiện một đoạn cấu hình (`apiKey`, `authDomain`, `projectId`…).
+Vì tài khoản Google của Thầy đã đạt giới hạn số project Firebase, dashboard này **dùng chung một Firebase project đã có sẵn** (ví dụ project đang chạy cho trang Đề kiểm tra — trithuclab-dekiemtra) thay vì tạo project riêng. Dữ liệu được tách riêng bằng cách đặt tên collection Firestore khác (`quanly_users`), không đụng đến dữ liệu của dự án kia.
+
+1. Vào [Firebase Console](https://console.firebase.google.com) → chọn đúng project Firebase đang dùng cho trang Đề kiểm tra (hoặc một project khác Thầy muốn dùng chung).
+2. Vào **Build → Authentication → Sign-in method** — nếu **Email/Password** chưa bật thì bật lên (nhiều khả năng đã bật sẵn vì trang Đề kiểm tra cũng dùng Firebase Auth).
+3. Vào **Build → Firestore Database** — nếu project đã có Firestore (Production mode) thì bỏ qua bước này.
+4. Vào **Project settings** (⚙️ ở góc trên trái) → mục **Your apps** → bấm **Add app** → chọn **Web (`</>`)** → đặt tên riêng cho app này (ví dụ `quanly-du-an`, KHÁC với tên app của trang Đề kiểm tra) → **Register app**. Firebase sẽ hiện một đoạn cấu hình (`apiKey`, `authDomain`, `projectId`…) — đây là app/cấu hình riêng của dashboard, dù chung project.
 5. Mở file `js/firebase-config.js` trong repo này, điền đúng 6 giá trị đó vào `firebaseConfig`.
 6. Trong cùng file, mục `ADMIN_EMAILS`: email của Thầy Tạo (`hcmtranle@gmail.com`) đã có sẵn. Thêm email của Cô Hương vào danh sách này rồi lưu lại — hai email trong danh sách sẽ tự động có quyền admin ngay khi đăng ký, không cần ai phê duyệt.
-7. Vào **Firestore Database → Rules**, xoá nội dung mặc định, dán toàn bộ nội dung file `firestore.rules` trong repo này vào, bấm **Publish**.
+7. Vào **Firestore Database → Rules**:
+   - Nếu project **chưa có rules riêng nào khác** (project mới hoặc chưa ai chỉnh rules): xoá nội dung mặc định, dán toàn bộ nội dung file `firestore.rules` trong repo này vào, bấm **Publish**.
+   - Nếu project **đã có rules cho dự án khác** (ví dụ trang Đề kiểm tra đã có sẵn rules riêng): **không xoá rules cũ** — chỉ copy khối `match /quanly_users/{userId} { ... }` cùng hàm `isAdminQ()` trong file `firestore.rules` của repo này, dán thêm vào bên trong khối `match /databases/{database}/documents { ... }` đã có, rồi **Publish**. Chi tiết đã ghi chú ngay đầu file `firestore.rules`.
 8. Commit và push lại thay đổi ở `js/firebase-config.js` lên GitHub (Vercel sẽ tự triển khai lại).
 
-> `firebaseConfig` không phải khoá bí mật — đây là cấu hình công khai của ứng dụng web, an toàn khi đưa lên GitHub. Việc kiểm soát ai được đọc/ghi dữ liệu nằm ở `firestore.rules`.
+> `firebaseConfig` không phải khoá bí mật — đây là cấu hình công khai của ứng dụng web, an toàn khi đưa lên GitHub. Việc kiểm soát ai được đọc/ghi dữ liệu nằm ở `firestore.rules`, và dữ liệu của dashboard này nằm trong collection `quanly_users` riêng, tách biệt với các dự án khác dùng chung project.
 
 ---
 

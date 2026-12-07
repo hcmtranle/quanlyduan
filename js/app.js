@@ -59,7 +59,7 @@ async function handleAvatarUpload(event) {
   if (!file) return;
   resizeImageFile(file, 160, async (dataUrl) => {
     try {
-      await db.collection('users').doc(currentUser.uid).update({ photoURL: dataUrl });
+      await db.collection(USERS_COLLECTION).doc(currentUser.uid).update({ photoURL: dataUrl });
       currentProfile.photoURL = dataUrl;
       renderProfileUI();
       showToast('✅', 'Đã cập nhật ảnh đại diện', 'info');

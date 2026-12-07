@@ -1,3 +1,8 @@
+// LƯU Ý nếu Firebase project này đang dùng CHUNG cho một dự án khác (ví dụ trang
+// Đề kiểm tra): Firebase chỉ cho MỘT bộ Rules duy nhất cho cả project. Nếu project
+// đã có sẵn rules riêng cho các collection khác, đừng dán đè toàn bộ — hãy GHÉP
+// khối "match /quanly_users/{userId} { ... }" bên dưới (và các function nó dùng)
+// vào bên trong khối "match /databases/{database}/documents { ... }" đã có sẵn.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -6,17 +11,20 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isAdmin() {
+    // Hồ sơ người dùng của dashboard Quản Lý Dự Án: tên, email, vai trò/đơn vị,
+    // ảnh đại diện, quyền (admin/member), trạng thái (pending/approved).
+    // Tên collection "quanly_users" (khác "users") để không đụng dữ liệu của
+    // các dự án khác nếu project Firebase này được dùng chung cho nhiều ứng dụng.
+    function isAdminQ() {
       return isSignedIn()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved';
+        && exists(/databases/$(database)/documents/quanly_users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/quanly_users/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(database)/documents/quanly_users/$(request.auth.uid)).data.status == 'approved';
     }
 
-    // Hồ sơ người dùng: tên, email, vai trò/đơn vị, ảnh đại diện, quyền (admin/member), trạng thái (pending/approved).
-    match /users/{userId} {
+    match /quanly_users/{userId} {
       // Đọc: chính mình, hoặc admin đọc được tất cả (để duyệt tài khoản).
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdminQ());
 
       // Tạo hồ sơ: chỉ khi vừa đăng ký, tự tạo hồ sơ của chính mình.
       allow create: if isSignedIn() && request.auth.uid == userId;
@@ -24,7 +32,7 @@ service cloud.firestore {
       // Sửa: admin sửa được mọi trường (phê duyệt, cấp/bỏ quyền);
       // người dùng thường chỉ sửa hồ sơ của mình và KHÔNG được tự đổi role/status.
       allow update: if isSignedIn() && (
-        isAdmin() ||
+        isAdminQ() ||
         (
           request.auth.uid == userId &&
           request.resource.data.role == resource.data.role &&

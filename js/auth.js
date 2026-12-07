@@ -33,7 +33,7 @@ async function handleRegister() {
     const cred = await auth.createUserWithEmailAndPassword(email, password);
     await cred.user.updateProfile({ displayName: name });
     const isAdmin = ADMIN_EMAILS.includes(email.toLowerCase());
-    await db.collection('users').doc(cred.user.uid).set({
+    await db.collection(USERS_COLLECTION).doc(cred.user.uid).set({
       name, email, roleText: roleText || '',
       role: isAdmin ? 'admin' : 'member',
       status: isAdmin ? 'approved' : 'pending',
@@ -91,16 +91,16 @@ auth.onAuthStateChanged(async (user) => {
   currentUser = user;
   if (!user) { currentProfile = null; showScreen('auth'); return; }
 
-  let doc = await db.collection('users').doc(user.uid).get();
+  let doc = await db.collection(USERS_COLLECTION).doc(user.uid).get();
   if (!doc.exists) {
     // Phòng trường hợp hồ sơ Firestore chưa được tạo (ví dụ tài khoản tạo thủ công trong Console)
     const isAdmin = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
-    await db.collection('users').doc(user.uid).set({
+    await db.collection(USERS_COLLECTION).doc(user.uid).set({
       name: user.displayName || user.email, email: user.email, roleText: '',
       role: isAdmin ? 'admin' : 'member', status: isAdmin ? 'approved' : 'pending',
       photoURL: null, createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     });
-    doc = await db.collection('users').doc(user.uid).get();
+    doc = await db.collection(USERS_COLLECTION).doc(user.uid).get();
   }
   currentProfile = { uid: user.uid, ...doc.data() };
 
@@ -125,7 +125,7 @@ async function openAdminPanel() {
   pendingBox.innerHTML = '<p class="muted">Đang tải…</p>';
   approvedBox.innerHTML = '<p class="muted">Đang tải…</p>';
   try {
-    const snap = await db.collection('users').get();
+    const snap = await db.collection(USERS_COLLECTION).get();
     const all = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
     const pending = all.filter(u => u.status === 'pending');
     const approved = all.filter(u => u.status === 'approved');
@@ -164,17 +164,17 @@ function renderAdminRow(u) {
 }
 
 async function approveUser(uid) {
-  await db.collection('users').doc(uid).update({ status: 'approved' });
+  await db.collection(USERS_COLLECTION).doc(uid).update({ status: 'approved' });
   showToast('✅', 'Đã phê duyệt tài khoản', 'info');
   openAdminPanel();
 }
 async function rejectUser(uid) {
-  await db.collection('users').doc(uid).update({ status: 'pending', role: 'member' });
+  await db.collection(USERS_COLLECTION).doc(uid).update({ status: 'pending', role: 'member' });
   showToast('🔒', 'Đã khoá / chuyển về chờ duyệt', 'info');
   openAdminPanel();
 }
 async function setUserRole(uid, role) {
-  await db.collection('users').doc(uid).update({ role });
+  await db.collection(USERS_COLLECTION).doc(uid).update({ role });
   showToast('✅', 'Đã cập nhật quyền', 'info');
   openAdminPanel();
 }
