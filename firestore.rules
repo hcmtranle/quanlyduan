@@ -1,20 +1,24 @@
-// LƯU Ý nếu Firebase project này đang dùng CHUNG cho một dự án khác (ví dụ trang
-// Đề kiểm tra): Firebase chỉ cho MỘT bộ Rules duy nhất cho cả project. Nếu project
-// đã có sẵn rules riêng cho các collection khác, đừng dán đè toàn bộ — hãy GHÉP
-// khối "match /quanly_users/{userId} { ... }" bên dưới (và các function nó dùng)
-// vào bên trong khối "match /databases/{database}/documents { ... }" đã có sẵn.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ───── Phần của app Đề kiểm tra (trithuclab-dekiemtra) — GIỮ NGUYÊN, không đụng vào ─────
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.email == 'hcmtranle@gmail.com' && request.auth.token.email_verified == true; }
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email','displayName','status','createdAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'pending';
+      allow read: if admin() || (signedIn() && request.auth.uid == uid);
+      allow update, delete: if admin();
+    }
+
+    // ───── Phần của Dashboard Quản Lý Dự Án — collection riêng "quanly_users" ─────
     function isSignedIn() {
       return request.auth != null;
     }
 
-    // Hồ sơ người dùng của dashboard Quản Lý Dự Án: tên, email, vai trò/đơn vị,
-    // ảnh đại diện, quyền (admin/member), trạng thái (pending/approved).
-    // Tên collection "quanly_users" (khác "users") để không đụng dữ liệu của
-    // các dự án khác nếu project Firebase này được dùng chung cho nhiều ứng dụng.
     function isAdminQ() {
       return isSignedIn()
         && exists(/databases/$(database)/documents/quanly_users/$(request.auth.uid))
