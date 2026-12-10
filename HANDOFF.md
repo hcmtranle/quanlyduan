@@ -28,3 +28,10 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - Avatar: không dùng Firebase Storage — lưu ảnh đã resize nhỏ (base64) ngay trong Firestore, đủ cho nhóm nhỏ dùng nội bộ.
 - Repo GitHub `hcmtranle/quanlyduan` do Thầy tự tạo thủ công trên github.com (session Claude Code không có quyền `gh api user/repos` tạo repo — bị từ chối 403, giới hạn quyền của GitHub App).
 - Việc triển khai Vercel/Firebase CLI thực hiện trực tiếp trên máy Mac của Thầy (`macbookpro`) qua Remote Control, không phải trong container của Claude.
+
+## Rà soát 2026-12-10 (nhóm Trường học & Giảng dạy)
+
+- Đề kiểm tra: đã kiểm chứng qua hộp thư Gmail của Thầy rằng email xác nhận (15/11) và email đặt lại mật khẩu (15/11, 07/12) của Firebase đều về Hộp thư đến, không vào Spam. Đã chuyển email và thông báo lỗi xác thực sang tiếng Việt (`auth.languageCode='vi'` + bảng dịch mã lỗi) trong `trithuclab-home/dekiemtra/auth.js` và bản sao `trithuclab-dekiemtra/app/auth.js`. Còn: Thầy thử OCR ảnh đề thật, quyết định mở công khai.
+- `api/dekiemtra-ocr.js`, `api/dekiemtra-fill.js` đang dùng `gemini-3.8-flash`. Mẫu mới nhất là `gemini-4-argon` nhưng chỉ có ở gói trả phí — chờ Thầy quyết định trước khi đổi.
+- English Learning Lab: là bản MVP demo (`API_URL` chỉ lấy từ localStorage, tài khoản lưu trên thiết bị, Apps Script gọi `gemini-2.0-flash` đã ngừng). Đã sửa lỗi gửi hồ sơ thiếu trường name/email. Chờ Thầy xác nhận có làm tiếp.
+- TKB cộng đồng: repo `tkb-multi` đúng là TKB đa trường (tkb.trithuclab.net). Danh mục việc còn thiếu nằm ở `tkb-multi/docs/YEU_CAU_CON_LAI.md`.

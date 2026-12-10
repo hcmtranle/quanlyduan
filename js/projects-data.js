@@ -36,8 +36,8 @@ const PROJECTS = [
     deployUrl: 'https://tkb.trithuclab.net',
     repoUrl: 'https://github.com/hcmtranle/tkb-multi',
     extraLinks: [{ label: 'Trang giới thiệu', url: 'https://www.trithuclab.net/thoi-khoa-bieu' }],
-    updated: '2026-11-13',
-    note: 'Thêm quy tắc xếp tiết, đổi phiên đăng nhập sang token HMAC. Cần Thầy xác nhận đây đúng là dự án TKB cộng đồng.',
+    updated: '2026-12-10',
+    note: 'Đã đối chiếu mã nguồn: repo tkb-multi chính là TKB đa trường (tkb.trithuclab.net, có trang giới thiệu, đăng ký trường, admin duyệt). Còn thiếu theo docs/YEU_CAU_CON_LAI.md: nhập khối/lớp/GV bằng Excel, bảng định mức GDPT 2018, kiểm thử dữ liệu thật, in A4 ngang, các điều kiện xếp tiết Thầy chưa liệt kê.',
   },
   {
     id: 'dekiemtra', group: 'giangday', mark: 'ĐT',
@@ -46,8 +46,8 @@ const PROJECTS = [
     status: 'dev',
     deployUrl: 'https://www.trithuclab.net/dekiemtra',
     repoUrl: 'https://github.com/hcmtranle/trithuclab-dekiemtra',
-    updated: '2026-11-14',
-    note: 'Đang hoàn thiện xác thực; cần kiểm thử email xác nhận & đặt lại mật khẩu trước khi mở công khai.',
+    updated: '2026-12-10',
+    note: 'Đã kiểm chứng: email xác nhận (15/11) và đặt lại mật khẩu (15/11, 07/12) đều về Hộp thư đến Gmail. Đã có ma trận đề, lưu Drive, OCR ảnh, AI soạn câu hỏi (08/12). Còn: Thầy thử OCR một ảnh đề thật và quyết định mở công khai.',
   },
   {
     id: 'khobaigiang', group: 'giangday', mark: 'KBG',
@@ -231,8 +231,8 @@ const PROJECTS = [
     status: 'unconfirmed',
     deployUrl: 'https://www.trithuclab.net/english',
     repoUrl: 'https://github.com/hcmtranle/english-learning-lab',
-    updated: '2026-11-15',
-    note: 'Mới thêm, có backend Apps Script riêng (Gemini). Cần Thầy xác nhận có phải dự án chính thức cần theo dõi không.',
+    updated: '2026-12-10',
+    note: 'Bản MVP: giao diện chạy chế độ demo vì chưa gắn URL Apps Script; tài khoản chỉ lưu trên thiết bị; backend gọi gemini-2.0-flash (đã ngừng). Cần Thầy xác nhận có tiếp tục phát triển thành dự án chính thức không.',
   },
   {
     id: 'sysfinance', group: 'taichinh', mark: 'SF',
