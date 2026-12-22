@@ -46,5 +46,16 @@ service cloud.firestore {
 
       allow delete: if false;
     }
+
+    // ───── Phần của trang Học Ngoại Ngữ (trithuclab.net/ngoaingu) — collection riêng "ngoaingu_progress" ─────
+    // Mỗi người chỉ đọc/ghi tiến độ học của chính mình. Dữ liệu là chuỗi JSON, giới hạn ~900 KB.
+    match /ngoaingu_progress/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data','updatedAt','email'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
   }
 }

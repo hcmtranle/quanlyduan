@@ -235,6 +235,16 @@ const PROJECTS = [
     note: 'Bản MVP: giao diện chạy chế độ demo vì chưa gắn URL Apps Script; tài khoản chỉ lưu trên thiết bị; backend gọi gemini-2.0-flash (đã ngừng). Cần Thầy xác nhận có tiếp tục phát triển thành dự án chính thức không.',
   },
   {
+    id: 'ngoaingu', group: 'giangday', mark: 'NN',
+    name: 'Học Ngoại Ngữ (Anh, Trung, Nhật, Hàn, Pháp…)',
+    desc: 'Lộ trình bài học, ôn tập ngắt quãng, nghe – nói, trợ lý AI ChatGPT',
+    status: 'dev',
+    deployUrl: 'https://www.trithuclab.net/ngoaingu',
+    repoUrl: 'https://github.com/hcmtranle/trithuclab-home',
+    updated: '2026-12-22',
+    note: 'Bản mới thay cho English Learning Lab. Cần: thêm OPENAI_API_KEY trên Vercel (chưa có thì AI chạy bằng Gemini sẵn có), deploy firestore.rules để lưu tiến độ lên tài khoản.',
+  },
+  {
     id: 'sysfinance', group: 'taichinh', mark: 'SF',
     name: 'Sysfinance',
     desc: 'Chưa rõ mục đích — repo mới khởi tạo',
