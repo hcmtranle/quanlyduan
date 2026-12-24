@@ -13,13 +13,25 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - Để tách dữ liệu an toàn với app Đề kiểm tra: dashboard này dùng collection Firestore riêng tên `quanly_users` (app kia dùng `/users/{uid}`). Hai collection độc lập, không đụng nhau.
 - `firestore.rules` trong repo là **bản đã ghép**: giữ nguyên rules của app Đề kiểm tra + thêm rules riêng cho `quanly_users`. Đã deploy thật lên Firebase bằng `firebase deploy --only firestore:rules --project tri-thuc-lab-de-kiem-tra` (chạy trên máy Mac của Thầy qua Remote Control).
 - `js/firebase-config.js` đã có cấu hình thật (apiKey, projectId...) — không phải placeholder.
-- `ADMIN_EMAILS` hiện chỉ có `hcmtranle@gmail.com`. **Còn thiếu**: email của Cô Hương — khi Cô cho biết, thêm vào mảng này trong `js/firebase-config.js`, commit, push.
+- `ADMIN_EMAILS` **đã có đủ cả hai** (`hcmtranle@gmail.com` và `huongtranq12@gmail.com`) — mục này trước đây ghi nhầm là còn thiếu, đã kiểm tra lại trực tiếp trong mã nguồn ngày 24/12/2026 và xác nhận đã xong từ trước, chỉ là ghi chú bàn giao chưa cập nhật theo.
+
+## Cập nhật 24/12/2026 — Rà soát toàn bộ danh mục dự án
+
+Đã rà từng repo trong 36 mục "chưa rà soát" (đọc trực tiếp README/mã nguồn, không suy diễn theo tên) và được Thầy Tạo xác nhận các điểm sau:
+
+- 3 dự án chuyển từ "cần xác nhận" sang "đang hoạt động": TKB Trường TH Trần Quốc Toản, Lọc sách lấy phân phối chương trình (gộp chung với bản thử nghiệm trước đó `locdulieusachgiaokhoaroitaotrochoi`), English Learning Lab.
+- Gỡ bỏ "Sysfinance" khỏi danh sách dự án theo yêu cầu của Thầy.
+- "Người lái đò – Điểm danh vui": Thầy chủ động để việc triển khai công khai (Vercel/Netlify) vào kế hoạch làm sau, chưa deploy ngay — giữ nguyên trạng thái dự thảo.
+- Phần lớn 36 repo trong `UNREVIEWED_REPOS` đã xác định được là phiên bản cũ/trùng lặp của các dự án đang hoạt động (đánh dấu `archived: true` kèm ghi chú cụ thể), theo 4 nhóm chính: Dashboard quản lý cũ, các bản thử nghiệm Thời khóa biểu cũ, các bản thử nghiệm công cụ lớp học của Cô Hương, và các bản sao lưu cũ của SmartSchool/Tử vi & Thần số học.
+- Còn 2 mục chưa chốt, cần theo dõi tiếp: `lop-hoc-thong-minh-xem-truoc` (cập nhật rất gần đây, trùng ngày với Sổ liên lạc thông minh — cần Cô Hương xác nhận có phải bản xem trước song song không) và `stock-tracker-api` (còn hoạt động độc lập hay đã được Mstock thay thế).
+- Phát hiện thêm, **chưa rà soát**: có ít nhất 8 repo hoàn toàn chưa được liệt kê ở đâu trong hệ thống theo dõi — `phieuhoctap`, `my-ai-bridge`, `khamphabanthan`, `truonghoc5-redirect`, `edustudio-redirect`, `locdulieusachgiaokhoa`, `locdulieu-sgk`, và repo `mstock` cũ (khác với `mstock-app` đang dùng chính thức, nhưng vẫn còn được cập nhật). Cần một đợt rà soát riêng cho nhóm này.
 
 ## Việc còn lại (pending)
 
-1. Thêm email Cô Hương vào `ADMIN_EMAILS`.
-2. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
-3. Nhiệm vụ duy trì lâu dài: khi có dự án mới, hoặc một mục trong "Chưa rà soát" (`UNREVIEWED_REPOS` trong `js/projects-data.js`) được xác nhận là dự án chính thức — chuyển/thêm vào `PROJECTS`, commit, push.
+1. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
+2. Rà soát 8 repo hoàn toàn chưa được liệt kê (xem mục "Cập nhật 24/12/2026" ở trên).
+3. Chốt trạng thái 2 mục còn treo: `lop-hoc-thong-minh-xem-truoc` và `stock-tracker-api`.
+4. Nhiệm vụ duy trì lâu dài: khi có dự án mới, hoặc một mục trong "Chưa rà soát" (`UNREVIEWED_REPOS` trong `js/projects-data.js`) được xác nhận là dự án chính thức — chuyển/thêm vào `PROJECTS`, commit, push.
 
 ## Các quyết định kiến trúc quan trọng (để không lặp lại sai lầm)
 
