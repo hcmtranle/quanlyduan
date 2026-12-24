@@ -234,6 +234,16 @@ const PROJECTS = [
     updated: '2026-12-24',
     note: 'Thầy xác nhận là dự án chính thức, có backend Apps Script riêng (Gemini).',
   },
+  {
+    id: 'phieu-du-gio', group: 'giangday', mark: 'PDG',
+    name: 'Tạo Phiếu Dự Giờ tự động',
+    desc: 'Tải kế hoạch bài dạy (PDF/ảnh) → OCR + Gemini gợi ý nội dung → xem trước 2 cột → xuất Phiếu dự giờ PDF/DOCX cố định 2 mặt A4',
+    status: 'dev',
+    deployUrl: 'https://script.google.com/macros/s/AKfycbwyT9kA-EIbvknhFTFLtBiWLhTtrSg95XQGT5aUfoRRmDhlnG5qNXli_Xp7iweKCJU4/exec',
+    extraLinks: [{ label: 'Mã nguồn Apps Script', url: 'https://script.google.com/home/projects/17LgXdWh1Rdkpuc3PjG4lOhnEr0zC9S1Bf6jk72msHfO5X0GRf5nzyf9a/edit' }],
+    updated: '2026-12-24',
+    note: 'Apps Script (Code.gs + index.html) dùng Drive API v3 để OCR và Gemini API; cần khai báo GEMINI_API_KEY trong Script Properties. Ngày 24/12/2026 đã gửi bản sửa lỗi bảng điểm, header không xuống dòng, chữ ký in đậm chữ đứng, nút chèn ảnh chữ ký — chờ Thầy chạy thử lại và xác nhận trước khi chuyển sang "Đang hoạt động". Cần rà lại tên trường mặc định trong biểu mẫu.',
+  },
 ];
 
 // Các repo khác trên GitHub của Thầy — đã rà soát ngày 24/12/2026 bằng cách đọc trực tiếp

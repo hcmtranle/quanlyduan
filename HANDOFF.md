@@ -26,6 +26,13 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - Còn 2 mục chưa chốt, cần theo dõi tiếp: `lop-hoc-thong-minh-xem-truoc` (cập nhật rất gần đây, trùng ngày với Sổ liên lạc thông minh — cần Cô Hương xác nhận có phải bản xem trước song song không) và `stock-tracker-api` (còn hoạt động độc lập hay đã được Mstock thay thế).
 - Phát hiện thêm, **chưa rà soát**: có ít nhất 8 repo hoàn toàn chưa được liệt kê ở đâu trong hệ thống theo dõi — `phieuhoctap`, `my-ai-bridge`, `khamphabanthan`, `truonghoc5-redirect`, `edustudio-redirect`, `locdulieusachgiaokhoa`, `locdulieu-sgk`, và repo `mstock` cũ (khác với `mstock-app` đang dùng chính thức, nhưng vẫn còn được cập nhật). Cần một đợt rà soát riêng cho nhóm này.
 
+## Cập nhật 24/12/2026 (buổi sáng) — Thêm dự án "Tạo Phiếu Dự Giờ tự động"
+
+- Đã thêm vào `PROJECTS` (id `phieu-du-gio`, nhóm Trường học & Giảng dạy, trạng thái "Đang phát triển") kèm link ứng dụng Apps Script (`/exec`) và link mã nguồn.
+- Ứng dụng: Apps Script (Code.gs + index.html), OCR bằng Drive API v3, Gemini API, xuất PDF/DOCX 2 mặt A4. Chưa có repo GitHub — mã nguồn nằm trong dự án Apps Script.
+- Trạng thái: đã gửi bản sửa lỗi bảng điểm (`setFontSize` null), header không xuống dòng, chữ ký, nút chèn ảnh chữ ký; **chờ Thầy chạy thử và xác nhận** trước khi chuyển sang "active".
+- Cần rà lại: tên trường mặc định trong biểu mẫu `index.html` (hiện còn giá trị cũ, trường nay là Trường Tiểu học Trương Định).
+
 ## Việc còn lại (pending)
 
 1. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
