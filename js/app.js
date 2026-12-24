@@ -77,12 +77,18 @@ function sidebarGroups() {
     { id: 'tatca', label: 'Tất cả dự án', icon: '🧩' },
     ...PROJECT_GROUPS,
     { id: 'chuarasoat', label: 'Chưa rà soát', icon: '🗂️' },
+    { id: 'canxoa', label: 'Cần xoá', icon: '🗑️' },
   ];
+}
+
+function reposCanXoa() {
+  return UNREVIEWED_REPOS.filter(r => (r.hint || '').toLowerCase().includes('chờ xoá'));
 }
 
 function countForGroup(gid) {
   if (gid === 'tatca') return PROJECTS.length;
   if (gid === 'chuarasoat') return UNREVIEWED_REPOS.length;
+  if (gid === 'canxoa') return reposCanXoa().length;
   return PROJECTS.filter(p => p.group === gid).length;
 }
 
@@ -120,6 +126,7 @@ function onSearch(q) {
 function renderMain() {
   const main = document.getElementById('main');
   if (activeGroup === 'chuarasoat') { renderUnreviewed(); return; }
+  if (activeGroup === 'canxoa') { renderCanXoa(); return; }
 
   const group = PROJECT_GROUPS.find(g => g.id === activeGroup);
   const list = activeGroup === 'tatca' ? PROJECTS : PROJECTS.filter(p => p.group === activeGroup);
@@ -169,6 +176,28 @@ function renderUnreviewed() {
     <table class="unreviewed-table">
       <thead><tr><th>Repo</th><th>Cập nhật gần nhất</th><th>Ghi chú</th></tr></thead>
       <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function renderCanXoa() {
+  const main = document.getElementById('main');
+  const items = reposCanXoa().slice().sort((a, b) => b.updated.localeCompare(a.updated));
+  const rows = items.map(r => {
+    const settingsUrl = r.url.replace(/\/?$/, '') + '/settings';
+    return `<tr>
+      <td><a href="${r.url}" target="_blank" rel="noopener">${escapeHtml(r.name)}</a></td>
+      <td>${formatDate(r.updated)}</td>
+      <td class="unreviewed-hint">${escapeHtml(r.hint || '')}</td>
+      <td><a class="btn btn-sm btn-danger" href="${settingsUrl}" target="_blank" rel="noopener">Mở Settings để xoá ↗</a></td>
+    </tr>`;
+  }).join('');
+
+  main.innerHTML = `
+    <h2 class="group-title">🗑️ Repo cần xoá</h2>
+    <p class="group-sub">${items.length} repo đã được Thầy xác nhận loại bỏ (ngoài phạm vi theo dõi hoặc đã có bản chính thức thay thế). Em không có quyền xoá repo trực tiếp trên GitHub, nên Thầy mở từng repo, vào Settings → cuộn xuống mục "Danger Zone" ở cuối trang → chọn "Delete this repository" để xoá dần.</p>
+    <table class="unreviewed-table">
+      <thead><tr><th>Repo</th><th>Cập nhật gần nhất</th><th>Lý do</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="4" class="muted">Không có repo nào đang chờ xoá.</td></tr>'}</tbody>
     </table>`;
 }
 
