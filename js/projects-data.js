@@ -242,7 +242,7 @@ const PROJECTS = [
     deployUrl: 'https://script.google.com/macros/s/AKfycbwyT9kA-EIbvknhFTFLtBiWLhTtrSg95XQGT5aUfoRRmDhlnG5qNXli_Xp7iweKCJU4/exec',
     extraLinks: [{ label: 'Mã nguồn Apps Script', url: 'https://script.google.com/home/projects/17LgXdWh1Rdkpuc3PjG4lOhnEr0zC9S1Bf6jk72msHfO5X0GRf5nzyf9a/edit' }],
     updated: '2026-12-24',
-    note: 'Apps Script (Code.gs + index.html) dùng Drive API v3 để OCR và Gemini API; cần khai báo GEMINI_API_KEY trong Script Properties. Ngày 24/12/2026 đã gửi bản sửa lỗi bảng điểm, header không xuống dòng, chữ ký in đậm chữ đứng, nút chèn ảnh chữ ký — chờ Thầy chạy thử lại và xác nhận trước khi chuyển sang "Đang hoạt động". Cần rà lại tên trường mặc định trong biểu mẫu.',
+    note: 'Apps Script (Code.gs + index.html), Drive API v3 để OCR, Gemini API (mặc định gemini-3.8-flash, có dự phòng); cần GEMINI_API_KEY trong Script Properties. Ngày 24/12/2026 phát hành phiên bản 4.0: tự dựng DOCX (Times New Roman, lề 2/2/3/2 cm, giãn dòng mẫu single / nội dung tạo sinh 1.2, gộp ô đúng mẫu, chữ đen, cụm ký không gạch chân, thêm cụm duyệt của Ban giám hiệu), trang 1 tự căn đầy, đúng 2 mặt A4. Đã kiểm bằng LibreOffice; chưa kiểm trên Google thật — chờ Thầy chạy thử và xác nhận trước khi chuyển sang "Đang hoạt động".',
   },
 ];
 

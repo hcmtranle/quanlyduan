@@ -30,8 +30,11 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 
 - Đã thêm vào `PROJECTS` (id `phieu-du-gio`, nhóm Trường học & Giảng dạy, trạng thái "Đang phát triển") kèm link ứng dụng Apps Script (`/exec`) và link mã nguồn.
 - Ứng dụng: Apps Script (Code.gs + index.html), OCR bằng Drive API v3, Gemini API, xuất PDF/DOCX 2 mặt A4. Chưa có repo GitHub — mã nguồn nằm trong dự án Apps Script.
-- Trạng thái: đã gửi bản sửa lỗi bảng điểm (`setFontSize` null), header không xuống dòng, chữ ký, nút chèn ảnh chữ ký; **chờ Thầy chạy thử và xác nhận** trước khi chuyển sang "active".
-- Cần rà lại: tên trường mặc định trong biểu mẫu `index.html` (hiện còn giá trị cũ, trường nay là Trường Tiểu học Trương Định).
+- Trạng thái: **phiên bản 4.0 (24/12/2026, buổi sáng)** đã giao cho Thầy: bỏ DocumentApp, tự dựng DOCX bằng OOXML thuần JS (lõi `PDG` dùng chung cho Code.gs và bản xem trước trong index.html); xuất PDF bằng cách tải DOCX lên Drive → chuyển Google Docs → `getAs('application/pdf')`, tự đếm số trang, thu nhỏ rồi thử lại nếu quá 2 trang.
+- Định dạng đã chốt: Times New Roman; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 2 cm; phần mẫu giãn dòng single, nội dung tạo sinh 1.2; chữ đen; nội dung tạo sinh không in đậm; header căn giữa, không xuống dòng; "Người dạy/Người dự giờ" không gạch chân; thêm cụm "DUYỆT CỦA BAN GIÁM HIỆU / KT. HIỆU TRƯỞNG / PHÓ HIỆU TRƯỞNG" (tên ký để trống nếu không nhập); trang 1 tự chọn cỡ chữ lớn nhất vừa trang rồi chia đều phần dư vào chiều cao các hàng.
+- Gemini: mặc định `gemini-3.8-flash` (đã xác minh trên trang ai.google.dev), dự phòng `gemini-3.6-flash`, `gemini-2.5-flash`. Lần trước em từng khẳng định sai là mô hình này không tồn tại — đã đính chính.
+- Giới hạn đã biết: đã kiểm bằng LibreOffice (cùng số liệu chữ với Times New Roman) và xác nhận regex đếm trang trên PDF mẫu của Google; **chưa chạy được trên Apps Script/Google Docs thật** nên cần Thầy chạy thử. Mẫu gốc có chữ "tác dụng DG" (có thể là lỗi gõ của mẫu) — giữ nguyên theo mẫu.
+- Tệp: `/mnt/user-data/outputs/phieu-du-gio/` (Code.gs, index.html; bản cũ v3 ở `_ban_cu_v3/`). **Chờ Thầy chạy thử và xác nhận** trước khi chuyển sang "active".
 
 ## Việc còn lại (pending)
 
