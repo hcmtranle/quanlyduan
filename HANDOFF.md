@@ -36,6 +36,15 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - Giới hạn đã biết: đã kiểm bằng LibreOffice (cùng số liệu chữ với Times New Roman) và xác nhận regex đếm trang trên PDF mẫu của Google; **chưa chạy được trên Apps Script/Google Docs thật** nên cần Thầy chạy thử. Mẫu gốc có chữ "tác dụng DG" (có thể là lỗi gõ của mẫu) — giữ nguyên theo mẫu.
 - Tệp: `/mnt/user-data/outputs/phieu-du-gio/` (Code.gs, index.html; bản cũ v3 ở `_ban_cu_v3/`). **Chờ Thầy chạy thử và xác nhận** trước khi chuyển sang "active".
 
+## Cập nhật 27/12/2026: mục "Duyệt tài khoản"
+
+- Mã ở `js/duyet.js`, mục đầu tiên ở thanh bên trái, chỉ quản trị viên thấy. Gom tài khoản của Đề kiểm tra (`users`), Học ngoại ngữ (`ngoaingu_access`), Bài học tương tác (`baihoc_gv`), Quản lý dự án (`quanly_users`) và Thời khoá biểu (Apps Script riêng, nhập mật khẩu quản trị một lần mỗi phiên).
+- Không đổi `firestore.rules`. Bộ quyền chỉ cho `hcmtranle@gmail.com` đã xác nhận email duyệt ba trang ngoài trang này; quản trị viên khác chỉ duyệt được Quản lý dự án.
+- Học ngoại ngữ chỉ có nút Duyệt, vì bộ quyền đang chạy chỉ cho chuyển từ chờ duyệt sang đã duyệt. Muốn từ chối, thu hồi thì phải sửa quyền.
+- Từ chối hoặc thu hồi ở Quản lý dự án ghi `status: rejected`; mục "Quản trị tài khoản" cũ (trong ảnh đại diện) vẫn dùng để cấp, bỏ quyền admin.
+- `js/avatar.js`: chỉ nhận ảnh đại diện đúng dạng ảnh. Trước đó người đăng ký có thể chèn mã vào trang quản trị qua trường `photoURL`.
+- Chưa nối: Phiếu ôn tập AI (không có bước duyệt, chỉ khoá), Kho bài giảng, Sổ liên lạc thông minh (Apps Script riêng, mã máy chủ không có trong GitHub đã xem).
+
 ## Việc còn lại (pending)
 
 1. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
