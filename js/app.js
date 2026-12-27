@@ -42,9 +42,10 @@ function initAppUI() {
   renderSidebar();
   const fromHash = (location.hash || '').replace('#', '');
   const groups = sidebarGroups();
-  activeGroup = groups.find(g => g.id === fromHash) ? fromHash : groups[0].id;
+  activeGroup = groups.find(g => g.id === fromHash) ? fromHash : 'tatca';
   renderSidebar();
   renderMain();
+  taiDuyet();
 }
 
 function renderProfileUI() {
@@ -74,6 +75,7 @@ async function handleAvatarUpload(event) {
 
 function sidebarGroups() {
   return [
+    ...(isCurrentUserAdmin() ? [{ id: 'duyet', label: 'Duyệt tài khoản', icon: '👤' }] : []),
     { id: 'tatca', label: 'Tất cả dự án', icon: '🧩' },
     ...PROJECT_GROUPS,
     { id: 'chuarasoat', label: 'Chưa rà soát', icon: '🗂️' },
@@ -86,6 +88,7 @@ function reposCanXoa() {
 }
 
 function countForGroup(gid) {
+  if (gid === 'duyet') return demChoDuyet();
   if (gid === 'tatca') return PROJECTS.length;
   if (gid === 'chuarasoat') return UNREVIEWED_REPOS.length;
   if (gid === 'canxoa') return reposCanXoa().length;
@@ -95,7 +98,7 @@ function countForGroup(gid) {
 function renderSidebar() {
   const sb = document.getElementById('sidebar');
   sb.innerHTML = sidebarGroups().map(g => `
-    <button class="sb-item ${g.id === activeGroup ? 'active' : ''}" onclick="selectGroup('${g.id}')">
+    <button class="sb-item ${g.id === activeGroup ? 'active' : ''}${g.id === 'duyet' && demChoDuyet() ? ' co-cho' : ''}" onclick="selectGroup('${g.id}')">
       <span class="sb-icon">${g.icon}</span>
       <span class="sb-label-text">${g.label}</span>
       <span class="sb-count">${countForGroup(g.id)}</span>
@@ -125,6 +128,7 @@ function onSearch(q) {
 
 function renderMain() {
   const main = document.getElementById('main');
+  if (activeGroup === 'duyet') { veDuyet(); return; }
   if (activeGroup === 'chuarasoat') { renderUnreviewed(); return; }
   if (activeGroup === 'canxoa') { renderCanXoa(); return; }
 

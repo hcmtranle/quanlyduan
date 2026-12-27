@@ -38,11 +38,21 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 
 ## Cập nhật 27/12/2026 — Vá quyền tạo hồ sơ, đồng bộ `firestore.rules`
 
-- `firestore.rules` trong repo nay **khớp từng byte với bản đang chạy thật** (sha256 `12a5c659aa03eb0139d1648d2dd91d9e2a9077501c7dd384e607a76689d53c40`), gồm cả 4 ứng dụng: Đề kiểm tra, Quản lý dự án, Học ngoại ngữ, Bài học tương tác. Bản cũ trong repo thiếu Học ngoại ngữ.
+- `firestore.rules` trong repo lúc cập nhật (commit 86b828e) **khớp từng byte với bản đang chạy thật** (sha256 `12a5c659aa03eb0139d1648d2dd91d9e2a9077501c7dd384e607a76689d53c40`), gồm cả 4 ứng dụng: Đề kiểm tra, Quản lý dự án, Học ngoại ngữ, Bài học tương tác. Bản cũ trong repo thiếu Học ngoại ngữ.
+- Sau đó tệp được thêm khối `hocai_tiendo` cho trang Học AI (commit 91169fa). Khối này đã triển khai lên Firebase hay chưa thì phải đối chiếu với bản đang chạy.
 - Đã vá: trước đây người đăng nhập chưa có hồ sơ có thể tự tạo hồ sơ `quanly_users` với quyền admin. Nay hồ sơ mới luôn là `member` + `pending`; chỉ hai email trong `ADMIN_EMAILS`, **đã xác minh**, mới tự nhận quyền admin. Danh sách email này nằm ở cả `js/firebase-config.js` và `firestore.rules`, khi đổi phải sửa cả hai.
 - Hệ quả: ứng dụng chưa có bước xác minh email, nên email quản trị chưa có hồ sơ sẽ gặp lỗi khi đăng ký. Tài khoản đã có hồ sơ không bị ảnh hưởng.
 - Kiểm tra trên Firestore Emulator: 17/17 tình huống `quanly_users`, 32/32 tình huống Bài học tương tác đều đạt.
 - Bản sao lưu trước mỗi lần đổi: `[Claude Workspace]/baihoc-rules-2026-12-27/` trên MacBook của Thầy.
+
+## Cập nhật 27/12/2026: mục "Duyệt tài khoản"
+
+- Mã ở `js/duyet.js`, mục đầu tiên ở thanh bên trái, chỉ quản trị viên thấy. Gom tài khoản của Đề kiểm tra (`users`), Học ngoại ngữ (`ngoaingu_access`), Bài học tương tác (`baihoc_gv`), Quản lý dự án (`quanly_users`) và Thời khoá biểu (Apps Script riêng, nhập mật khẩu quản trị một lần mỗi phiên).
+- Không đổi `firestore.rules`. Bộ quyền chỉ cho `hcmtranle@gmail.com` đã xác nhận email duyệt ba trang ngoài trang này; quản trị viên khác chỉ duyệt được Quản lý dự án.
+- Học ngoại ngữ chỉ có nút Duyệt, vì bộ quyền đang chạy chỉ cho chuyển từ chờ duyệt sang đã duyệt. Muốn từ chối, thu hồi thì phải sửa quyền.
+- Từ chối hoặc thu hồi ở Quản lý dự án ghi `status: rejected`; mục "Quản trị tài khoản" cũ (trong ảnh đại diện) vẫn dùng để cấp, bỏ quyền admin.
+- `js/avatar.js`: chỉ nhận ảnh đại diện đúng dạng ảnh. Trước đó người đăng ký có thể chèn mã vào trang quản trị qua trường `photoURL`.
+- Chưa nối: Phiếu ôn tập AI (không có bước duyệt, chỉ khoá), Kho bài giảng, Sổ liên lạc thông minh (Apps Script riêng, mã máy chủ không có trong GitHub đã xem).
 
 ## Việc còn lại (pending)
 

@@ -8,6 +8,8 @@ const AVATAR_PALETTE = [
   '#2f6354', '#1d6fa5', '#9a5b1f', '#7c3aed', '#be123c', '#0f766e', '#4338ca', '#b45309',
 ];
 
+const ANH_HOP_LE = /^(data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+)$/;
+
 function getInitials(name, email) {
   const src = (name || '').trim() || (email || '').split('@')[0];
   if (!src) return '?';
@@ -31,12 +33,13 @@ function colorFromString(str) {
 function avatarHtml(profile, sizePx, fontScale) {
   const size = sizePx || 36;
   const fs = Math.round(size * (fontScale || 0.38));
-  if (profile && profile.photoURL) {
+  // Ảnh do người đăng ký tự gửi lên: chỉ nhận đúng dạng ảnh, không cho chèn mã vào trang quản trị.
+  if (profile && ANH_HOP_LE.test(profile.photoURL || '')) {
     return `<div class="avatar-bubble" style="width:${size}px;height:${size}px"><img src="${profile.photoURL}" alt=""></div>`;
   }
   const initials = getInitials(profile && profile.name, profile && profile.email);
   const bg = colorFromString((profile && (profile.email || profile.name)) || 'x');
-  return `<div class="avatar-bubble" style="width:${size}px;height:${size}px;font-size:${fs}px;background:${bg}">${initials}</div>`;
+  return `<div class="avatar-bubble" style="width:${size}px;height:${size}px;font-size:${fs}px;background:${bg}">${escapeHtml(initials)}</div>`;
 }
 
 function resizeImageFile(file, maxSize, callback) {

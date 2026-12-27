@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "quanly.trithuclab.net"
+        }
+      ],
+      "destination": "https://quanly.trithuclab.com/:path*?tu=net",
+      "permanent": false
+    }
+  ]
+}
