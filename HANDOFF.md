@@ -49,7 +49,7 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 
 1. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
 2. Rà soát 8 repo hoàn toàn chưa được liệt kê (xem mục "Cập nhật 24/12/2026" ở trên).
-3. Chốt trạng thái 2 mục còn treo: `lop-hoc-thong-minh-xem-truoc` và `stock-tracker-api`.
+3. Chốt trạng thái mục còn treo: `stock-tracker-api`. (`lop-hoc-thong-minh-xem-truoc` đã rõ, 27/12/2026: đây là mã đang chạy của app.trithuclab.com trên Netlify, KHÔNG xoá; đã gắn vào thẻ "Quản lí lớp học thông minh" và gỡ khỏi mục "Cần xoá".)
 4. Nhiệm vụ duy trì lâu dài: khi có dự án mới, hoặc một mục trong "Chưa rà soát" (`UNREVIEWED_REPOS` trong `js/projects-data.js`) được xác nhận là dự án chính thức — chuyển/thêm vào `PROJECTS`, commit, push.
 
 ## Các quyết định kiến trúc quan trọng (để không lặp lại sai lầm)
