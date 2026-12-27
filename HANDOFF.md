@@ -36,6 +36,14 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - Giới hạn đã biết: đã kiểm bằng LibreOffice (cùng số liệu chữ với Times New Roman) và xác nhận regex đếm trang trên PDF mẫu của Google; **chưa chạy được trên Apps Script/Google Docs thật** nên cần Thầy chạy thử. Mẫu gốc có chữ "tác dụng DG" (có thể là lỗi gõ của mẫu) — giữ nguyên theo mẫu.
 - Tệp: `/mnt/user-data/outputs/phieu-du-gio/` (Code.gs, index.html; bản cũ v3 ở `_ban_cu_v3/`). **Chờ Thầy chạy thử và xác nhận** trước khi chuyển sang "active".
 
+## Cập nhật 27/12/2026 — Vá quyền tạo hồ sơ, đồng bộ `firestore.rules`
+
+- `firestore.rules` trong repo nay **khớp từng byte với bản đang chạy thật** (sha256 `12a5c659aa03eb0139d1648d2dd91d9e2a9077501c7dd384e607a76689d53c40`), gồm cả 4 ứng dụng: Đề kiểm tra, Quản lý dự án, Học ngoại ngữ, Bài học tương tác. Bản cũ trong repo thiếu Học ngoại ngữ.
+- Đã vá: trước đây người đăng nhập chưa có hồ sơ có thể tự tạo hồ sơ `quanly_users` với quyền admin. Nay hồ sơ mới luôn là `member` + `pending`; chỉ hai email trong `ADMIN_EMAILS`, **đã xác minh**, mới tự nhận quyền admin. Danh sách email này nằm ở cả `js/firebase-config.js` và `firestore.rules`, khi đổi phải sửa cả hai.
+- Hệ quả: ứng dụng chưa có bước xác minh email, nên email quản trị chưa có hồ sơ sẽ gặp lỗi khi đăng ký. Tài khoản đã có hồ sơ không bị ảnh hưởng.
+- Kiểm tra trên Firestore Emulator: 17/17 tình huống `quanly_users`, 32/32 tình huống Bài học tương tác đều đạt.
+- Bản sao lưu trước mỗi lần đổi: `[Claude Workspace]/baihoc-rules-2026-12-27/` trên MacBook của Thầy.
+
 ## Việc còn lại (pending)
 
 1. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).
