@@ -185,5 +185,15 @@ service cloud.firestore {
         allow update: if false;
       }
     }
+
+    // ───── Trang Học AI (/hocai) — collection riêng "hocai_tiendo" ─────
+    // Tiến độ khóa Học AI: mỗi người chỉ đọc và ghi được tiến độ của chính mình.
+    match /hocai_tiendo/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['du_lieu', 'luc'])
+        && request.resource.data.du_lieu is string && request.resource.data.du_lieu.size() <= 60000
+        && request.resource.data.luc is int;
+    }
   }
 }
