@@ -31,7 +31,18 @@ service cloud.firestore {
       allow read: if isSignedIn() && (request.auth.uid == userId || isAdminQ());
 
       // Tạo hồ sơ: chỉ khi vừa đăng ký, tự tạo hồ sơ của chính mình.
-      allow create: if isSignedIn() && request.auth.uid == userId;
+      // Hồ sơ mới luôn là thành viên chờ duyệt; chỉ email quản trị đã xác minh mới được tự nhận quyền admin.
+      allow create: if isSignedIn() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name','email','roleText','role','status','photoURL','createdAt'])
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && (
+          (request.resource.data.role == 'member' && request.resource.data.status == 'pending')
+          || (
+            request.auth.token.email_verified == true
+            && request.auth.token.email.lower() in ['hcmtranle@gmail.com', 'huongtranq12@gmail.com']
+            && request.resource.data.role == 'admin' && request.resource.data.status == 'approved'
+          )
+        );
 
       // Sửa: admin sửa được mọi trường (phê duyệt, cấp/bỏ quyền);
       // người dùng thường chỉ sửa hồ sơ của mình và KHÔNG được tự đổi role/status.
@@ -45,6 +56,144 @@ service cloud.firestore {
       );
 
       allow delete: if false;
+    }
+
+    // ───── Phần của trang Học Ngoại Ngữ (/ngoaingu) — collection riêng "ngoaingu_*" ─────
+    function ngoainguAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'hcmtranle@gmail.com';
+    }
+
+    match /ngoaingu_access/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || ngoainguAdmin());
+      allow list: if ngoainguAdmin();
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'status', 'createdAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'pending';
+      allow update: if ngoainguAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt'])
+        && request.resource.data.status == 'approved';
+      allow delete: if false;
+    }
+
+    match /ngoaingu_families/{uid}/children/{childId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['alias', 'under16', 'createdAt'])
+        && request.resource.data.alias is string
+        && request.resource.data.alias.size() > 0
+        && request.resource.data.alias.size() <= 40
+        && request.resource.data.under16 is bool;
+      allow update, delete: if false;
+    }
+
+    match /ngoaingu_progress/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /ngoaingu_progress/{uid}/children/{childId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/ngoaingu_families/$(uid)/children/$(childId));
+    }
+
+    // Bài học tương tác (/baihoc). Ghép khối này vào match /databases/{database}/documents.
+    function bhDaXacNhan() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function bhQuanTri() {
+      return bhDaXacNhan() && request.auth.token.email.lower() == 'hcmtranle@gmail.com';
+    }
+    // Chỉ giáo viên được duyệt mới tạo lớp, giao bài.
+    function bhGiaoVien() {
+      return bhQuanTri() || (bhDaXacNhan()
+        && exists(/databases/$(database)/documents/baihoc_gv/$(request.auth.uid))
+        && get(/databases/$(database)/documents/baihoc_gv/$(request.auth.uid)).data.trang == 'duyet');
+    }
+    match /baihoc_gv/{uid} {
+      allow read: if bhQuanTri();
+      allow get: if request.auth != null && request.auth.uid == uid;
+      // Giáo viên chỉ tự ghi được yêu cầu chờ duyệt của chính mình.
+      allow create: if bhDaXacNhan() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['ten', 'email', 'trang', 'luc'])
+        && request.resource.data.keys().hasAll(['ten', 'email', 'trang', 'luc'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() > 0 && request.resource.data.ten.size() <= 60
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.trang == 'cho'
+        && request.resource.data.luc == request.time;
+      allow update: if bhQuanTri()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trang'])
+        && request.resource.data.trang in ['cho', 'duyet', 'tuchoi'];
+    }
+    match /baihoc_bai/{id} {
+      // Bài nhập từ phiếu: ai cũng đọc được bài đang mở, chỉ quản trị thêm hoặc ẩn.
+      allow read: if resource.data.mo == true || bhQuanTri();
+      allow create: if bhQuanTri()
+        && id.matches('^p-[a-z0-9]{12}$')
+        && request.resource.data.keys().hasOnly(['ten', 'khoi', 'mon', 'tuan', 'yccd', 'cau', 'nguon', 'mo', 'luc'])
+        && request.resource.data.keys().hasAll(['ten', 'khoi', 'mon', 'tuan', 'yccd', 'cau', 'nguon', 'mo', 'luc'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() > 0 && request.resource.data.ten.size() <= 200
+        && request.resource.data.khoi in [1, 2, 3, 4, 5]
+        && request.resource.data.mon in ['toan', 'tieng-viet', 'khoa-hoc', 'cong-nghe', 'ls-dl']
+        && request.resource.data.tuan is string && request.resource.data.tuan.size() <= 20
+        && request.resource.data.yccd is list && request.resource.data.yccd.size() > 0 && request.resource.data.yccd.size() <= 8
+        && request.resource.data.cau is string && request.resource.data.cau.size() <= 200000
+        && request.resource.data.nguon is string && request.resource.data.nguon.size() <= 40
+        && request.resource.data.mo == true
+        && request.resource.data.luc == request.time;
+      allow update: if bhQuanTri()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mo'])
+        && request.resource.data.mo is bool;
+    }
+    match /baihoc_giao/{ma} {
+      // Ai có mã 8 ký tự thì mở được lớp; chỉ người tạo mới liệt kê, khóa hoặc xóa.
+      allow get: if true;
+      allow list: if request.auth != null && resource.data.chu == request.auth.uid;
+      allow create: if bhGiaoVien()
+        && ma.matches('^[A-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['chu', 'ten', 'bai', 'mo', 'luc'])
+        && request.resource.data.keys().hasAll(['chu', 'ten', 'bai', 'mo', 'luc'])
+        && request.resource.data.chu == request.auth.uid
+        && request.resource.data.ten is string && request.resource.data.ten.size() > 0 && request.resource.data.ten.size() <= 40
+        && request.resource.data.bai is list && request.resource.data.bai.size() > 0 && request.resource.data.bai.size() <= 40
+        && request.resource.data.mo == true
+        && request.resource.data.luc == request.time;
+      allow update: if request.auth != null && resource.data.chu == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mo'])
+        && request.resource.data.mo is bool;
+      allow delete: if request.auth != null && resource.data.chu == request.auth.uid;
+
+      match /ket_qua/{id} {
+        function lop() { return get(/databases/$(database)/documents/baihoc_giao/$(ma)).data; }
+        // Học sinh không cần tài khoản: chỉ được nộp thêm khi lớp còn mở, không đọc được bài của ai.
+        allow create: if lop().mo == true
+          && request.resource.data.keys().hasOnly(['ten', 'bai', 'yc', 'sai', 'lt', 'giay', 'luc'])
+          && request.resource.data.keys().hasAll(['ten', 'bai', 'yc', 'sai', 'lt', 'giay', 'luc'])
+          && request.resource.data.ten is string && request.resource.data.ten.size() > 0 && request.resource.data.ten.size() <= 30
+          && request.resource.data.bai in lop().bai
+          && request.resource.data.yc is map && request.resource.data.yc.size() <= 8
+          && request.resource.data.sai is list && request.resource.data.sai.size() <= 60
+          && request.resource.data.lt in ['nen', 'chuan', 'nhanh']
+          && request.resource.data.giay is int && request.resource.data.giay > 0 && request.resource.data.giay <= 86400
+          && request.resource.data.luc == request.time;
+        allow read, delete: if request.auth != null && lop().chu == request.auth.uid;
+        allow update: if false;
+      }
+    }
+
+    // ───── Trang Học AI (/hocai) — collection riêng "hocai_tiendo" ─────
+    // Tiến độ khóa Học AI: mỗi người chỉ đọc và ghi được tiến độ của chính mình.
+    match /hocai_tiendo/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['du_lieu', 'luc'])
+        && request.resource.data.du_lieu is string && request.resource.data.du_lieu.size() <= 60000
+        && request.resource.data.luc is int;
     }
   }
 }
