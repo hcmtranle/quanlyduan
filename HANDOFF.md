@@ -39,7 +39,7 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 ## Cập nhật 27/12/2026 — Vá quyền tạo hồ sơ, đồng bộ `firestore.rules`
 
 - `firestore.rules` trong repo lúc cập nhật (commit 86b828e) **khớp từng byte với bản đang chạy thật** (sha256 `12a5c659aa03eb0139d1648d2dd91d9e2a9077501c7dd384e607a76689d53c40`), gồm cả 4 ứng dụng: Đề kiểm tra, Quản lý dự án, Học ngoại ngữ, Bài học tương tác. Bản cũ trong repo thiếu Học ngoại ngữ.
-- Sau đó tệp được thêm khối `hocai_tiendo` cho trang Học AI (commit 91169fa). Khối này đã triển khai lên Firebase hay chưa thì phải đối chiếu với bản đang chạy.
+- Sau đó tệp được thêm khối `hocai_tiendo` cho trang Học AI (commit 91169fa). Theo ghi chú triển khai 14:17 ngày 27/12, bản đang chạy có sha256 bắt đầu bằng `86c8268c04c5e954`, khớp tệp trong repo.
 - Đã vá: trước đây người đăng nhập chưa có hồ sơ có thể tự tạo hồ sơ `quanly_users` với quyền admin. Nay hồ sơ mới luôn là `member` + `pending`; chỉ hai email trong `ADMIN_EMAILS`, **đã xác minh**, mới tự nhận quyền admin. Danh sách email này nằm ở cả `js/firebase-config.js` và `firestore.rules`, khi đổi phải sửa cả hai.
 - Hệ quả: ứng dụng chưa có bước xác minh email, nên email quản trị chưa có hồ sơ sẽ gặp lỗi khi đăng ký. Tài khoản đã có hồ sơ không bị ảnh hưởng.
 - Kiểm tra trên Firestore Emulator: 17/17 tình huống `quanly_users`, 32/32 tình huống Bài học tương tác đều đạt.
