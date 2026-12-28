@@ -310,7 +310,7 @@ const PROJECTS = [
     status: 'unconfirmed',
     extraLinks: [{ label: 'Mã nguồn Apps Script', url: 'https://script.google.com/home/projects/1IPAtAtmku_FKQMCLws4MtCxuB8N0dBi17H4D2R8Lrw1j-enaPI94WJPD/edit' }],
     updated: '2026-09-27',
-    note: 'Ứng dụng còn mở được. Chờ Thầy xác nhận trước khi gắn liên kết.',
+    note: 'Từ 28/12/2026 chỉ tài khoản quản trị mở được.',
   },
   {
     id: 'so-tay-che-do', group: 'hanhchinh', mark: 'STC',
@@ -358,7 +358,7 @@ const PROJECTS = [
     status: 'unconfirmed',
     extraLinks: [{ label: 'Mã nguồn Apps Script', url: 'https://script.google.com/home/projects/17G3n4u4bSyQCFZp58neVKLr-mVa52m5S4lOl3mwspJWa9yfZlzkIBH1t/edit' }],
     updated: '2026-09-14',
-    note: 'Dữ liệu cá nhân nên không gắn liên kết công khai. Cần Thầy xác nhận còn dùng hay đã chuyển sang Yourfriend.ai.',
+    note: 'Từ 28/12/2026 chỉ tài khoản quản trị mở được. Cần Thầy xác nhận còn dùng hay đã chuyển sang Yourfriend.ai.',
   },
 ];
 
