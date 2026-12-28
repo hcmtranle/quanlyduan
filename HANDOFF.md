@@ -45,6 +45,14 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - `js/avatar.js`: chỉ nhận ảnh đại diện đúng dạng ảnh. Trước đó người đăng ký có thể chèn mã vào trang quản trị qua trường `photoURL`.
 - Chưa nối: Phiếu ôn tập AI (không có bước duyệt, chỉ khoá), Kho bài giảng, Sổ liên lạc thông minh (Apps Script riêng, mã máy chủ không có trong GitHub đã xem).
 
+## Cập nhật 28/12/2026: Kho Apps Script
+
+- Thêm mục "Kho Apps Script" (`js/appscript-data.js`, hàm `renderAppScript` trong `js/app.js`): 58 dự án. Nguồn: Google Drive, `clasp` trên MacBook, các tệp `.clasp.json` và hai script gắn trong Sheet biết từ hồ sơ khác. Script gắn trong Sheets/Docs/Forms khác có thể còn sót.
+- Thêm 11 thẻ dự án và 2 liên kết vào thẻ SmartSchool. Thẻ "Cần Thầy/Cô xác nhận" là ứng dụng chưa rõ còn dùng.
+- Đã gọi thử 36 đường dẫn web app. "Mở được" nghĩa là máy chủ trả về trang, chưa phải đã thử từng chức năng.
+- Repo này công khai: chỉ ghi liên kết đã rà soát, không ghi liên kết web app chứa dữ liệu cá nhân. Dòng ghi "Liên kết giữ riêng" là cố ý bỏ trống.
+- "Thời khóa biểu – đang chạy" mở ra trang trắng vì `Timetable.html` trống. Chưa sửa.
+
 ## Việc còn lại (pending)
 
 1. Xác nhận lại trong Firebase Console rằng Authentication → Sign-in method → Email/Password đang bật (nhiều khả năng đã bật sẵn vì app Đề kiểm tra cũng dùng, nhưng chưa tự tay kiểm tra trực tiếp trong Console — ghi rõ ở đây để không suy diễn thiếu căn cứ).

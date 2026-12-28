@@ -78,6 +78,7 @@ function sidebarGroups() {
     ...(isCurrentUserAdmin() ? [{ id: 'duyet', label: 'Duyệt tài khoản', icon: '👤' }] : []),
     { id: 'tatca', label: 'Tất cả dự án', icon: '🧩' },
     ...PROJECT_GROUPS,
+    { id: 'appscript', label: 'Kho Apps Script', icon: '📜' },
     { id: 'chuarasoat', label: 'Chưa rà soát', icon: '🗂️' },
     { id: 'canxoa', label: 'Cần xoá', icon: '🗑️' },
   ];
@@ -90,6 +91,7 @@ function reposCanXoa() {
 function countForGroup(gid) {
   if (gid === 'duyet') return demChoDuyet();
   if (gid === 'tatca') return PROJECTS.length;
+  if (gid === 'appscript') return APPSCRIPT_PROJECTS.length;
   if (gid === 'chuarasoat') return UNREVIEWED_REPOS.length;
   if (gid === 'canxoa') return reposCanXoa().length;
   return PROJECTS.filter(p => p.group === gid).length;
@@ -129,6 +131,7 @@ function onSearch(q) {
 function renderMain() {
   const main = document.getElementById('main');
   if (activeGroup === 'duyet') { veDuyet(); return; }
+  if (activeGroup === 'appscript') { renderAppScript(); return; }
   if (activeGroup === 'chuarasoat') { renderUnreviewed(); return; }
   if (activeGroup === 'canxoa') { renderCanXoa(); return; }
 
@@ -161,6 +164,31 @@ function renderProjectCard(p) {
     <p class="p-updated">Cập nhật ${formatDate(p.updated)}</p>
     <div class="p-actions">${links.join('')}</div>
   </div>`;
+}
+
+function renderAppScript() {
+  const rows = APPSCRIPT_PROJECTS.map(a => {
+    const tt = APPSCRIPT_TRANG_THAI[a.trangThai];
+    const the = PROJECTS.find(p => p.id === a.duAn);
+    const links = [];
+    if (a.webApp) links.push(`<a href="https://script.google.com/macros/s/${a.webApp}/exec" target="_blank" rel="noopener">Mở ↗</a>`);
+    if (a.scriptId) links.push(`<a href="https://script.google.com/home/projects/${a.scriptId}/edit" target="_blank" rel="noopener">Mã nguồn ↗</a>`);
+    return `<tr>
+      <td><strong>${escapeHtml(a.ten)}</strong>${the ? `<div class="unreviewed-hint">Thẻ: ${escapeHtml(the.name)}</div>` : ''}</td>
+      <td><span class="badge ${tt.class}">${tt.label}</span></td>
+      <td>${formatDate(a.capNhat)}</td>
+      <td class="unreviewed-hint">${escapeHtml(a.ghiChu || '')}</td>
+      <td>${links.join('<br>')}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('main').innerHTML = `
+    <h2 class="group-title">📜 Kho Apps Script</h2>
+    <p class="group-sub">${APPSCRIPT_PROJECTS.length} dự án Apps Script, thống kê ngày 28/12/2026. Script gắn trong Sheets, Docs, Forms có thể còn sót vì Google không liệt kê. Liên kết mã nguồn chỉ mở được bằng tài khoản có quyền.</p>
+    <div class="bang-cuon"><table class="unreviewed-table">
+      <thead><tr><th>Dự án</th><th>Tình trạng</th><th>Cập nhật</th><th>Ghi chú</th><th>Liên kết</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
 }
 
 function renderUnreviewed() {
