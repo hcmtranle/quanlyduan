@@ -52,6 +52,7 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - Đã gọi thử 36 đường dẫn web app. "Mở được" nghĩa là máy chủ trả về trang, chưa phải đã thử từng chức năng.
 - Repo này công khai: chỉ ghi liên kết đã rà soát, không ghi liên kết web app chứa dữ liệu cá nhân. Dòng ghi "Liên kết giữ riêng" là cố ý bỏ trống.
 - "Thời khóa biểu – đang chạy" mở ra trang trắng vì `Timetable.html` trống. Chưa sửa.
+- Thầy chốt đang dùng 3 TKB: Trương Định, Trần Quốc Toản, TKB theo nhu cầu. Ba TKB Apps Script cũ chuyển sang mục "Dự án cũ, chưa xác định" (cờ `cu: true`), chưa xoá gì.
 
 ## Việc còn lại (pending)
 
