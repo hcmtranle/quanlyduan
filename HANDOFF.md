@@ -53,6 +53,7 @@ Ghi lại cho các phiên làm việc Claude Code sau này (hoặc cho Thầy T�
 - Repo này công khai: chỉ ghi liên kết đã rà soát, không ghi liên kết web app chứa dữ liệu cá nhân. Dòng ghi "Liên kết giữ riêng" là cố ý bỏ trống.
 - "Thời khóa biểu – đang chạy" mở ra trang trắng vì `Timetable.html` trống. Chưa sửa.
 - Thầy chốt đang dùng 3 TKB: Trương Định, Trần Quốc Toản, TKB theo nhu cầu. Ba TKB Apps Script cũ chuyển sang mục "Dự án cũ, chưa xác định" (cờ `cu: true`), chưa xoá gì.
+- Nguyên tắc của Thầy Cô: dữ liệu cá nhân chỉ tài khoản quản trị được xem. Đã khoá Module 8, dashboard-scraper, hcmtranle Dashboard (quyền "chỉ mình tôi") và bắt buộc khoá truy cập cho các chức năng cá nhân của Dashboard Yourfriend.ai. Khi triển khai lại các dự án này, giữ nguyên quyền đó.
 
 ## Việc còn lại (pending)
 
