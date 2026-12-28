@@ -7,70 +7,51 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6354'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Georgia,serif' font-weight='700' fill='white' text-anchor='middle'%3ETL%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/dang-nhap.css" />
 </head>
 <body>
 
 <!-- ========== MÀN ĐĂNG NHẬP / ĐĂNG KÝ ========== -->
-<div id="auth-screen" class="auth-screen">
-  <div class="auth-box">
-    <div class="auth-brand">
-      <div class="auth-logo">TL</div>
-      <h1>Quản Lý Dự Án</h1>
-      <p>Không gian quản lý tập trung các dự án của Lê Thành Tạo &amp; Trần Thị Thu Hương — Tri Thức Lab</p>
-    </div>
-
-    <div class="auth-tabs">
-      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Đăng nhập</button>
-      <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Đăng ký tài khoản</button>
+<div id="auth-screen" class="dn" style="--dn-nen:linear-gradient(125deg,#fff1dc,#fbe6ee 34%,#e9e6fc 66%,#dff3ec)">
+  <div class="dn-gioi">
+    <h1>Mọi dự án của Tri Thức Lab ở một nơi</h1>
+    <p>Không gian quản lý tập trung các dự án của Lê Thành Tạo &amp; Trần Thị Thu Hương.</p>
+    <svg class="dn-hinh" viewBox="0 0 430 270" aria-hidden="true"><g transform="translate(0 0)"><rect width="136" height="182" rx="22" fill="#ffe0a6"/><text x="68" y="33" text-anchor="middle" font-size="18" fill="#2a2356">Ý tưởng</text></g><g transform="translate(146 0)"><rect width="136" height="250" rx="22" fill="#f9cbd7"/><text x="68" y="33" text-anchor="middle" font-size="18" fill="#2a2356">Đang làm</text></g><g transform="translate(292 0)"><rect width="136" height="250" rx="22" fill="#bfe6da"/><text x="68" y="33" text-anchor="middle" font-size="18" fill="#2a2356">Đã chạy</text></g><g transform="translate(12 48)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#e8a21a"/><path d="M38 20h48M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(12 110)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#e8a21a"/><path d="M38 20h34M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(158 48)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#c23068"/><path d="M38 20h40M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(158 110)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#c23068"/><path d="M38 20h54M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(158 172)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#c23068"/><path d="M38 20h30M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(304 48)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#257a6c"/><path d="M38 20h52M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(304 110)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#257a6c"/><path d="M38 20h36M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(304 172)"><rect width="112" height="52" rx="13" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#257a6c"/><path d="M38 20h46M16 38h62" stroke="#e3e0f0" stroke-width="7" stroke-linecap="round"/></g></svg>
+  </div>
+  <div class="dn-the">
+    <div class="dn-tab">
+      <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Đăng nhập</button>
+      <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Tạo tài khoản</button>
     </div>
 
     <form id="form-login" class="auth-form" onsubmit="return false;">
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="login-email" required autocomplete="username" placeholder="ten@email.com">
-      </div>
-      <div class="form-group">
-        <label>Mật khẩu</label>
-        <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
-      </div>
-      <button type="submit" class="btn btn-primary btn-block" id="login-submit" onclick="handleLogin()">Đăng nhập</button>
-      <p class="auth-msg" id="login-msg"></p>
-      <p class="auth-forgot"><a href="#" onclick="handleForgotPassword(); return false;">Quên mật khẩu?</a></p>
+      <label>Email<input type="email" id="login-email" required autocomplete="username" placeholder="ten@example.com"></label>
+      <label>Mật khẩu<input type="password" id="login-password" required autocomplete="current-password"></label>
+      <button type="submit" class="dn-vao" id="login-submit" onclick="handleLogin()">Vào quản lý dự án 📋</button>
+      <p class="auth-msg dn-bao" id="login-msg" role="status"></p>
+      <div class="dn-phu"><button type="button" class="dn-quen" onclick="handleForgotPassword()">Quên mật khẩu?</button></div>
     </form>
 
     <form id="form-register" class="auth-form hidden" onsubmit="return false;">
-      <div class="form-group">
-        <label>Họ và tên</label>
-        <input type="text" id="reg-name" required placeholder="Nguyễn Văn A">
-      </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="reg-email" required autocomplete="username" placeholder="ten@email.com">
-      </div>
-      <div class="form-group">
-        <label>Mật khẩu</label>
-        <input type="password" id="reg-password" required autocomplete="new-password" placeholder="Tối thiểu 6 ký tự">
-      </div>
-      <div class="form-group">
-        <label>Vai trò / Đơn vị <span class="opt">(tuỳ chọn)</span></label>
-        <input type="text" id="reg-role" placeholder="VD: Giáo viên, Cộng tác viên, Gia đình...">
-      </div>
-      <button type="submit" class="btn btn-primary btn-block" id="register-submit" onclick="handleRegister()">Gửi đăng ký</button>
-      <p class="auth-note">Tài khoản mới cần được quản trị viên (Lê Thành Tạo / Trần Thị Thu Hương) phê duyệt trước khi sử dụng.</p>
-      <p class="auth-msg" id="register-msg"></p>
+      <label>Họ và tên<input type="text" id="reg-name" required autocomplete="name" placeholder="Nguyễn Văn A"></label>
+      <label>Email<input type="email" id="reg-email" required autocomplete="username" placeholder="ten@example.com"></label>
+      <label>Mật khẩu<input type="password" id="reg-password" required autocomplete="new-password" placeholder="Tối thiểu 6 ký tự"></label>
+      <label>Vai trò / Đơn vị <span class="tuy-chon">(tuỳ chọn)</span><input type="text" id="reg-role" placeholder="Ví dụ: Giáo viên, Cộng tác viên"></label>
+      <button type="submit" class="dn-vao" id="register-submit" onclick="handleRegister()">Gửi đăng ký ✨</button>
+      <p class="auth-msg dn-bao" id="register-msg" role="status"></p>
+      <p class="dn-nho">Tài khoản mới cần được quản trị viên (Lê Thành Tạo / Trần Thị Thu Hương) phê duyệt trước khi sử dụng.</p>
     </form>
   </div>
 </div>
 
 <!-- ========== MÀN CHỜ DUYỆT ========== -->
-<div id="pending-screen" class="pending-screen hidden">
-  <div class="pending-box">
-    <div class="pending-icon">⏳</div>
-    <h2>Tài khoản đang chờ phê duyệt</h2>
-    <p>Yêu cầu đăng ký đã được ghi nhận. Quản trị viên (Lê Thành Tạo / Trần Thị Thu Hương) sẽ xem xét và cấp quyền truy cập trong thời gian sớm nhất.</p>
-    <button class="btn" onclick="handleLogout()">Đăng xuất</button>
+<div id="pending-screen" class="dn mot-cot hidden">
+  <div class="dn-the">
+    <h2>Tài khoản đang chờ phê duyệt ⏳</h2>
+    <p class="dn-nho">Yêu cầu đăng ký đã được ghi nhận. Quản trị viên (Lê Thành Tạo / Trần Thị Thu Hương) sẽ xem xét và cấp quyền truy cập trong thời gian sớm nhất.</p>
+    <div class="dn-phu"><button type="button" class="dn-quen" onclick="handleLogout()">Đăng xuất</button></div>
   </div>
 </div>
 
@@ -99,6 +80,7 @@
           </div>
           <label class="profile-menu-item" for="avatar-upload-input">🖼️ Đổi ảnh đại diện</label>
           <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+          <button class="profile-menu-item" onclick="moCaiDat()">⚙️ Cài đặt tài khoản</button>
           <button class="profile-menu-item" id="admin-panel-link" onclick="openAdminPanel()">🛡️ Quản trị tài khoản</button>
           <button class="profile-menu-item" onclick="handleLogout()">🚪 Đăng xuất</button>
         </div>
@@ -158,6 +140,7 @@
 <script src="js/projects-data.js"></script>
 <script src="js/appscript-data.js"></script>
 <script src="js/avatar.js"></script>
+<script src="js/tai-khoan.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/duyet.js"></script>
 <script src="js/app.js"></script>

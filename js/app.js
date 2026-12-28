@@ -55,6 +55,25 @@ function renderProfileUI() {
   document.getElementById('profile-menu-email').textContent = currentProfile.email;
 }
 
+// Hộp thoại Cài đặt tài khoản (js/tai-khoan.js): tên và ảnh lưu ở hồ sơ quanly_users, mật khẩu ở Firebase Authentication.
+function moCaiDat() {
+  toggleProfileMenu(true);
+  const luu = async (doi) => {
+    await db.collection(USERS_COLLECTION).doc(currentUser.uid).update(doi);
+    Object.assign(currentProfile, doi);
+    renderProfileUI();
+  };
+  TaiKhoan.mo({
+    ten: currentProfile.name, email: currentProfile.email, anh: currentProfile.photoURL, ghiChu: TaiKhoan.DUNG_CHUNG,
+    doiTen: (name) => luu({ name }),
+    doiAnh: (anh) => luu({ photoURL: anh || null }),
+    doiMatKhau: async (cu, moi) => {
+      await currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(currentUser.email, cu));
+      await currentUser.updatePassword(moi);
+    },
+  });
+}
+
 async function handleAvatarUpload(event) {
   const file = event.target.files[0];
   if (!file) return;
