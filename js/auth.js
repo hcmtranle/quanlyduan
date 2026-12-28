@@ -44,7 +44,7 @@ async function handleRegister() {
   } catch (e) {
     setAuthMsg('register-msg', translateAuthError(e));
   } finally {
-    btn.disabled = false; btn.textContent = 'Gửi đăng ký';
+    btn.disabled = false; btn.textContent = 'Gửi đăng ký ✨';
   }
 }
 
@@ -60,7 +60,7 @@ async function handleLogin() {
   } catch (e) {
     setAuthMsg('login-msg', translateAuthError(e));
   } finally {
-    btn.disabled = false; btn.textContent = 'Đăng nhập';
+    btn.disabled = false; btn.textContent = 'Vào quản lý dự án 📋';
   }
 }
 
