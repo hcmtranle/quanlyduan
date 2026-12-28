@@ -79,6 +79,7 @@ function sidebarGroups() {
     { id: 'tatca', label: 'Tất cả dự án', icon: '🧩' },
     ...PROJECT_GROUPS,
     { id: 'appscript', label: 'Kho Apps Script', icon: '📜' },
+    { id: 'duancu', label: 'Dự án cũ, chưa xác định', icon: '📦' },
     { id: 'chuarasoat', label: 'Chưa rà soát', icon: '🗂️' },
     { id: 'canxoa', label: 'Cần xoá', icon: '🗑️' },
   ];
@@ -91,7 +92,8 @@ function reposCanXoa() {
 function countForGroup(gid) {
   if (gid === 'duyet') return demChoDuyet();
   if (gid === 'tatca') return PROJECTS.length;
-  if (gid === 'appscript') return APPSCRIPT_PROJECTS.length;
+  if (gid === 'appscript') return APPSCRIPT_PROJECTS.filter(a => !a.cu).length;
+  if (gid === 'duancu') return APPSCRIPT_PROJECTS.filter(a => a.cu).length;
   if (gid === 'chuarasoat') return UNREVIEWED_REPOS.length;
   if (gid === 'canxoa') return reposCanXoa().length;
   return PROJECTS.filter(p => p.group === gid).length;
@@ -131,7 +133,8 @@ function onSearch(q) {
 function renderMain() {
   const main = document.getElementById('main');
   if (activeGroup === 'duyet') { veDuyet(); return; }
-  if (activeGroup === 'appscript') { renderAppScript(); return; }
+  if (activeGroup === 'appscript') { renderAppScript(false); return; }
+  if (activeGroup === 'duancu') { renderAppScript(true); return; }
   if (activeGroup === 'chuarasoat') { renderUnreviewed(); return; }
   if (activeGroup === 'canxoa') { renderCanXoa(); return; }
 
@@ -166,8 +169,9 @@ function renderProjectCard(p) {
   </div>`;
 }
 
-function renderAppScript() {
-  const rows = APPSCRIPT_PROJECTS.map(a => {
+function renderAppScript(cu) {
+  const ds = APPSCRIPT_PROJECTS.filter(a => !!a.cu === cu);
+  const rows = ds.map(a => {
     const tt = APPSCRIPT_TRANG_THAI[a.trangThai];
     const the = PROJECTS.find(p => p.id === a.duAn);
     const links = [];
@@ -183,8 +187,11 @@ function renderAppScript() {
   }).join('');
 
   document.getElementById('main').innerHTML = `
-    <h2 class="group-title">📜 Kho Apps Script</h2>
-    <p class="group-sub">${APPSCRIPT_PROJECTS.length} dự án Apps Script, thống kê ngày 28/12/2026. Script gắn trong Sheets, Docs, Forms có thể còn sót vì Google không liệt kê. Liên kết mã nguồn chỉ mở được bằng tài khoản có quyền.</p>
+    ${cu
+      ? `<h2 class="group-title">📦 Dự án cũ, chưa xác định</h2>
+    <p class="group-sub">${ds.length} ứng dụng thời khoá biểu cũ, giữ lại chờ Thầy Cô quyết định.</p>`
+      : `<h2 class="group-title">📜 Kho Apps Script</h2>
+    <p class="group-sub">${ds.length} dự án Apps Script, thống kê ngày 28/12/2026. Script gắn trong Sheets, Docs, Forms có thể còn sót vì Google không liệt kê. Liên kết mã nguồn chỉ mở được bằng tài khoản có quyền.</p>`}
     <div class="bang-cuon"><table class="unreviewed-table">
       <thead><tr><th>Dự án</th><th>Tình trạng</th><th>Cập nhật</th><th>Ghi chú</th><th>Liên kết</th></tr></thead>
       <tbody>${rows}</tbody>

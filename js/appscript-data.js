@@ -7,6 +7,7 @@
  * không ghi liên kết web app chứa dữ liệu cá nhân.
  *
  * duAn: id của thẻ tương ứng trong PROJECTS (nếu có).
+ * cu: true thì nằm ở mục "Dự án cũ, chưa xác định" thay vì Kho Apps Script.
  */
 const APPSCRIPT_TRANG_THAI = {
   chay:          { label: 'Mở được',                 class: 'st-active' },
@@ -35,9 +36,9 @@ const APPSCRIPT_PROJECTS = [
   { ten: 'TKB Multi', trangThai: 'phuTro', capNhat: '2026-11-13', duAn: 'tkb-cong-dong', scriptId: '1LhA6TyctlgeJorQWws4aXB9bgyufF2ZBYaoLPcWXBN_ss7RECGKCUlR9', ghiChu: 'Phần xử lý dữ liệu phía sau, không mở trực tiếp.' },
   { ten: 'TKB – Trường Tiểu học Trương Định', trangThai: 'chay', capNhat: '2026-11-02', duAn: 'tkb-truongdinh', scriptId: '10KB7TMKU3UgEpVfp0q4Ii3K9-CjaXiEqmLhw8BBj9H68Ta-TqQIdiJjK', webApp: 'AKfycbzsKWq_ShPk72XDVFUxGlptj4f8zaOBOPmG0Wta0m0ny9K7Rr5mtYDZiC5fK5wwMM_RuQ' },
   { ten: 'TKB – Trường Tiểu học Trần Quốc Toản', trangThai: 'chay', capNhat: '2026-10-27', duAn: 'tkb-tqt', scriptId: '1txc4SegCRzv9QdJRKhlqgE7ON4dr3YFi3528mnIwzyJdmpI2ribYn7z-', webApp: 'AKfycbww7iT5WKqN1FYUEXpw7NA6M_dLfIzFlxiR8Od9gp55oXOrb5LLGqQiooDy_p8oWPIc' },
-  { ten: 'Thời khóa biểu – đang chạy', trangThai: 'loi', capNhat: '2026-10-07', scriptId: '1Hl12l1iOSTF2ASMRx5erk1C-oo3HZsHHIlp-gXDwhSyBj6GpczSBlS_R', webApp: 'AKfycbx-V859aNHJ4C_Ol4ykCIiR5wLd4PPeDKMkBr_hELv9wOl-RgUL3GyTDwAnFohF6kNdZw', ghiChu: 'Mở ra trang trắng: tệp giao diện Timetable.html trong mã nguồn đang trống.' },
-  { ten: 'Module 3 – Thời khoá biểu', trangThai: 'chay', capNhat: '2026-09-26', scriptId: '14F3lkyWUgsrb2XbF0wd-UIKdjRQOyFeOu0pnmRQpX3XrymFtibsAuzzb', ghiChu: 'Còn mở được. Cần xác nhận còn dùng hay đã có TKB Trương Định thay. Trang có tên giáo viên nên không ghi liên kết ở đây.' },
-  { ten: 'Thời khóa biểu – Bản bàn giao', trangThai: 'chay', capNhat: '2026-09-19', scriptId: '1BPCQj4BpTnKmxYbcCudXdxmmGyulD3UA4w-DwA-0JZY_1-L-kfp2HTfP', webApp: 'AKfycbyTesGZV61C_osAoVp-GXYJhrwaihI-ggIKWFzZiCR1kBW1O-ka_uEw0yfygzadfIY', ghiChu: 'Còn mở được. Cần xác nhận còn dùng hay không.' },
+  { ten: 'Thời khóa biểu – đang chạy', cu: true, trangThai: 'loi', capNhat: '2026-10-07', scriptId: '1Hl12l1iOSTF2ASMRx5erk1C-oo3HZsHHIlp-gXDwhSyBj6GpczSBlS_R', webApp: 'AKfycbx-V859aNHJ4C_Ol4ykCIiR5wLd4PPeDKMkBr_hELv9wOl-RgUL3GyTDwAnFohF6kNdZw', ghiChu: 'Mở ra trang trắng: tệp giao diện Timetable.html trong mã nguồn đang trống.' },
+  { ten: 'Module 3 – Thời khoá biểu', cu: true, trangThai: 'chay', capNhat: '2026-09-26', scriptId: '14F3lkyWUgsrb2XbF0wd-UIKdjRQOyFeOu0pnmRQpX3XrymFtibsAuzzb', ghiChu: 'Còn mở được. Cần xác nhận còn dùng hay đã có TKB Trương Định thay. Trang có tên giáo viên nên không ghi liên kết ở đây.' },
+  { ten: 'Thời khóa biểu – Bản bàn giao', cu: true, trangThai: 'chay', capNhat: '2026-09-19', scriptId: '1BPCQj4BpTnKmxYbcCudXdxmmGyulD3UA4w-DwA-0JZY_1-L-kfp2HTfP', webApp: 'AKfycbyTesGZV61C_osAoVp-GXYJhrwaihI-ggIKWFzZiCR1kBW1O-ka_uEw0yfygzadfIY', ghiChu: 'Còn mở được. Cần xác nhận còn dùng hay không.' },
   { ten: 'Vneduhub – ChatGPT', trangThai: 'chay', capNhat: '2026-09-25', scriptId: '1PRF2J3LXXXzQOVxzSVnTjmv9pqoOt2CdLbkNPPdwlDFcU95_kZTil5GA', webApp: 'AKfycbzA6bB9WjzvIHDTJMQS1jGQgkyp3qdokhfAmG3_S8kP1zu5-h8dkY1UQbNg_3ywTnZC', ghiChu: 'Kế hoạch giáo dục, kèm mô-đun TKB. Cần xác nhận còn dùng hay không.' },
   { ten: 'Dự án A (Module 7 – Kế hoạch bài dạy)', trangThai: 'chay', capNhat: '2026-09-17', scriptId: '1wJMlQSsjwCgw_TRAh_vfs1ImeEIiqMhKZ-eww9LaFHY5VcaLA9l5tcy9', webApp: 'AKfycbwJR6ccDNe2X1mJQcDgOTaaGg9dH75SzFRkGZuJ2WWeG8xC6s0ECfzQul7Fi5WMpkWqtA', ghiChu: 'Cùng chức năng với Module 7. Cần xác nhận còn dùng hay không.' },
   { ten: 'SmartSchool PL3', trangThai: 'chay', capNhat: '2026-09-14', scriptId: '1lYtPENpVyu8rRWwpDCO528y2Va5QEaPH0C4HtXGX-eTkmK26rM8jk88H', webApp: 'AKfycby8zQYQaO1jAbdOz4r8W6pKRfMjHCKHz5KG-ZoWRjDUsTmm8-YQu9IVDZOEY76aEOkr_A', ghiChu: 'Kho bài dạy Phụ lục 3. Cần xác nhận còn dùng hay không.' },
